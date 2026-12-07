@@ -11,7 +11,7 @@ Canon clock (4 x 600 s), banded scoring, Pro difficulty, seeds 1000-1019. Genera
 | Possessions per team per match | 162.4 |
 | Points per possession | 0.577 |
 | Scoring split (points per match) | carry 182.35, throw_20plus 3.4, award 0.6, throw_10to20 0.45, own 0.4, half 0.35 |
-| Turnovers per match, by type | secured 116.5, nth_tackle 68.45, shot_saved 44.55, interception 40.35, loose_ball 12.55, boundary 10, zone_residence 1.05, possession_expiry 0.1 |
+| Turnovers per match, by type | interception 121.25, shot_saved 72.1, nth_tackle 68.45, loose_ball 20.6, boundary 10, zone_residence 1.05, possession_expiry 0.1 |
 
 Per match (both teams): carryGoals 26.05, thrownGoals 1, ownGoals 0.2, shots 145.9, passCompPct 92.4, tackles 434.7, saves 27.9, interceptions 134.6, arrowsLegal 101.7, arrowsIllegal 1.2, freezes 36.9, freezePoints 39.5, draws 217.8, drawAborts 66.9, offsides 0.1, tossIns 16.3, blocks 911.1, sheds 468.1, evades 186.4, handoffs 186.8, minors 2.1, majors 0, dqs 0, timeouts 5.7, subs 167.2, injuries 1.65.
 

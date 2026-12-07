@@ -2,6 +2,7 @@ import { Engine } from './engine/engine';
 import { TEAMS, COLORS, teamByName, defaultSettings } from './engine/match';
 import { DT } from './engine/constants';
 import { Intent, NO_INTENT, Settings } from './engine/types';
+import type { Athlete } from './engine/types';
 import { Renderer, fmtClock } from './render';
 import { touch, consumeTouchEdges, detectTouch, initTouch } from './touch';
 import { ballTraj, interceptAt } from './engine/intercept';
@@ -320,7 +321,14 @@ function humanControl(e: Engine, team: 0 | 1, b: Binding, padIdx: number) {
     const dx = ic.x - me.x, dy = ic.y - me.y, d = Math.hypot(dx, dy);
     if (d > 0.3) { const k = Math.min(1, d / 1.5); it.mx = dx / d * k; it.my = dy / d * k; it.sprint = d > 3; }
   }
-  if ((hit(b.pass) || pad?.pass || tc?.pass) && holder === me) {
+  // input buffer: a PASS / SHOOT press stays wanted for 0.35 s of game time, so a press made while the carrier is still
+  // finishing a catch or a hand-off is not lost; it lapses once this athlete has passed or shot
+  const BUF = T as unknown as { _buf?: { k: 'pass' | 'shoot'; until: number; who: number; done: number } | null };
+  const doneN = (a: Athlete) => a.stats.passAtt + a.stats.shots;
+  if (hit(b.pass) || pad?.pass || tc?.pass) BUF._buf = { k: 'pass', until: e.time + 0.35, who: me.idx, done: doneN(me) };
+  if (hit(b.shoot) || pad?.shoot || tc?.shoot) BUF._buf = { k: 'shoot', until: e.time + 0.35, who: me.idx, done: doneN(me) };
+  const buf = BUF._buf && e.time <= BUF._buf.until && BUF._buf.who === me.idx && BUF._buf.done === doneN(me) ? BUF._buf : (BUF._buf = null);
+  if (buf?.k === 'pass' && holder === me) {
     // pass to the open teammate closest to the pushed direction (or facing)
     const dir = (mx || my) ? Math.atan2(my, mx) : me.facing;
     let best = -1, bs = -1e9;
@@ -334,7 +342,7 @@ function humanControl(e: Engine, team: 0 | 1, b: Binding, padIdx: number) {
     }
     it.pass = best;
   }
-  if ((hit(b.shoot) || pad?.shoot || tc?.shoot) && holder === me) it.shoot = true;
+  if (buf?.k === 'shoot' && holder === me) it.shoot = true;
   if (hit(b.tackle) || pad?.tackle || tc?.tackle) { it.tackle = true; it.contact = it.sprint ? 'hit_stick' : 'drive'; }
   // carrier contact: sprinting into contact runs through; otherwise he dodges
   if (holder === me) it.contact = it.sprint ? 'run_through' : 'dodge';

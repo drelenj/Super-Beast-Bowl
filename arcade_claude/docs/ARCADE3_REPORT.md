@@ -20,7 +20,7 @@ Play a full canon-length match (Human vs AI, AI vs AI, keyboard, gamepad or iPho
 **3. Not done or unproven**
 
 - **Scoring is almost all carries.** Throws score about once a match even though teams shoot often; most shots are saved or miss. Whether that matches the simulator is unknown: I have only the simulator's gate match totals (141-195 points per match), not its split, and arcade numbers are not evidence anyway.
-- **Possessions are very short.** About 160 possessions per team per match, i.e. the ball changes hands every 7 to 8 seconds, mostly on the third tackle, saved shots and interceptions. Margins swing widely (from 35-30 to 260-42).
+- **Possessions are very short.** About 160 possessions per team per match, i.e. the ball changes hands every 7 to 8 seconds, mostly on interceptions (about 121 a match), saved shots and the third tackle. Margins swing widely (from 35-30 to 260-42).
 - The contact layer, rotation shift length, ball values, injuries and coach quality are PROVISIONAL (see canon questions). The simulator's planned rotation table and JET plays are not ported.
 - The arcade is a 60 Hz game, not a port: event clock, belief tracks and option builders are approximated.
 
@@ -55,6 +55,7 @@ Deviations found while building, beyond the delta:
 - Catches are rolled at the ball's closest approach to the hands instead of first contact with the reach (the intended receiver's catch rate went from 56% to 93% in the headless check).
 - A tackle on a new carrier inside the 500 ms control time changes possession immediately so the tackle counts; the turnover is recorded under the catch or pickup that made him carrier.
 - `docs/TECH_RATINGS.md` and `docs/TECH_POPULATION_REPORT.md` are marked SUPERSEDED.
+- Human controls: a PASS or SHOOT press is now kept for 0.35 s, so a press made while the carrier is still finishing a catch is no longer lost (the touch check exposed this). Controller only; no rule or rating changes.
 
 ## Gate results
 
@@ -71,7 +72,26 @@ Deviations found while building, beyond the delta:
 
 ## 20-match statistics (arcade only; not simulator evidence)
 
-STATS_BLOCK
+20 seeded AI-vs-AI matches, canon clock (4 × 600 s), banded scoring, Pro difficulty, seeds 1000-1019 (`npm run stats`; full table in `docs/STATS_20.md`, data in `docs/stats_20.json`). All 20 completed; none went to overtime.
+
+| Measure | Value |
+|---|---|
+| Points per match (both teams) | 187.6 (per-match totals range 65 to 314, median about 186; 7 of 20 fall between 141 and 195) |
+| Points per team per match | 93.8 |
+| Possessions per team per match | 162.4 |
+| Points per possession | 0.577 |
+| Scoring split, points per match | carry 182.4, throw 20 m+ 3.4, award 0.6, throw 10-20 m 0.45, own goal 0.4, half goal 0.35 (no throws under 10 m) |
+| Goals per match | 26.1 carries, 1.0 thrown, 0.2 own goals |
+| Shots / saves per match | 145.9 / 27.9 |
+| Turnovers per match, by type | interception 121.3, shot saved 72.1, third tackle 68.5, loose ball 20.6, boundary 10.0, zone residence 1.05, play clock 0.1 |
+| Pass completion | 92.4% |
+| Tackles per match | 434.7 |
+| Archer per match | 101.7 legal arrows, 1.2 illegal, 36.9 freezes, 39.5 freeze points; 217.8 draws, 66.9 aborted |
+| Contact per match | 911 block engagements, 468 sheds, 186 carrier evasions, 187 hand-offs |
+| Fouls per match | 2.1 minors, 0 majors, 0 DQs, 0.1 offsides |
+| Other per match | 16.3 toss-ins, 5.7 timeouts, 167 substitutions, 1.65 injuries |
+
+What stands out: thrown goals are rare, interceptions are very frequent, almost no offsides or majors (the AI keeps to the rules), and there are many substitutions (the provisional shift length, Q5).
 
 For reference only (not a target and not evidence): the simulator's FINAL3_K10 gate games total 141 to 195 points per match.
 

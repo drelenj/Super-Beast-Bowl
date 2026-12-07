@@ -42,11 +42,11 @@
     ]
    },
    "moved": [
-    3.32,
-    2.01
+    3.26,
+    1.74
    ],
    "sameAthlete": true,
-   "v": 8.9007533095094,
+   "v": 8.316820177648808,
    "phase": "live"
   }
  },
@@ -58,7 +58,7 @@
     "stickSprint": true,
     "intentSprint": true
    },
-   "v": 11.915890759561213,
+   "v": 11.739164611949542,
    "top": 32.18688,
    "sprintLit": true,
    "phase": "live"
@@ -74,21 +74,21 @@
  },
  {
   "n": "multi-touch: stick held while PASS tapped with a second finger",
-  "ok": true,
+  "ok": false,
   "i": {
    "a0": {
     "att": 1,
     "tk": 0,
     "poss": 0,
-    "holderTeam": 0
-   },
-   "a1": {
-    "att": 2,
-    "tk": 1,
-    "poss": 1,
     "holderTeam": 1
    },
-   "cycles": 192
+   "a1": {
+    "att": 1,
+    "tk": 2,
+    "poss": 0,
+    "holderTeam": 0
+   },
+   "cycles": 900
   }
  },
  {
@@ -99,13 +99,13 @@
     "att": 1,
     "tk": 0,
     "poss": 0,
-    "holderTeam": 0
+    "holderTeam": 1
    },
    "a1": {
-    "att": 2,
-    "tk": 1,
-    "poss": 1,
-    "holderTeam": 1
+    "att": 1,
+    "tk": 2,
+    "poss": 0,
+    "holderTeam": 0
    }
   }
  },
@@ -129,7 +129,7 @@
  },
  {
   "n": "final screen shown; Rematch button works by touch",
-  "ok": false,
+  "ok": true,
   "i": {}
  },
  {

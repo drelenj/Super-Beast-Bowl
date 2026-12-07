@@ -16,11 +16,10 @@
    "half": 0.35
   },
   "turnoversPerMatchByType": {
-   "secured": 116.5,
+   "interception": 121.25,
+   "shot_saved": 72.1,
    "nth_tackle": 68.45,
-   "shot_saved": 44.55,
-   "interception": 40.35,
-   "loose_ball": 12.55,
+   "loose_ball": 20.6,
    "boundary": 10,
    "zone_residence": 1.05,
    "possession_expiry": 0.1
@@ -106,20 +105,18 @@
    ],
    "turnoverTypes": [
     {
-     "interception": 13,
-     "secured": 41,
+     "interception": 34,
+     "shot_saved": 52,
      "nth_tackle": 38,
-     "loose_ball": 6,
-     "shot_saved": 33,
+     "loose_ball": 7,
      "boundary": 1
     },
     {
-     "interception": 21,
+     "interception": 78,
      "boundary": 7,
-     "secured": 71,
-     "loose_ball": 4,
+     "loose_ball": 5,
      "nth_tackle": 48,
-     "shot_saved": 9,
+     "shot_saved": 22,
      "zone_residence": 1
     }
    ],
@@ -278,20 +275,18 @@
    ],
    "turnoverTypes": [
     {
-     "secured": 65,
-     "interception": 24,
-     "shot_saved": 26,
+     "interception": 77,
+     "loose_ball": 5,
+     "shot_saved": 35,
      "nth_tackle": 26,
-     "boundary": 7,
-     "loose_ball": 2
+     "boundary": 7
     },
     {
      "nth_tackle": 35,
-     "secured": 73,
-     "shot_saved": 23,
+     "interception": 69,
+     "shot_saved": 33,
+     "loose_ball": 13,
      "boundary": 10,
-     "loose_ball": 6,
-     "interception": 13,
      "zone_residence": 1
     }
    ],
@@ -452,19 +447,17 @@
    ],
    "turnoverTypes": [
     {
-     "secured": 71,
+     "interception": 79,
      "nth_tackle": 23,
-     "interception": 25,
-     "shot_saved": 29,
-     "loose_ball": 8,
+     "shot_saved": 43,
+     "loose_ball": 11,
      "boundary": 2
     },
     {
-     "secured": 64,
-     "interception": 24,
+     "loose_ball": 13,
+     "interception": 74,
      "nth_tackle": 36,
-     "loose_ball": 5,
-     "shot_saved": 11,
+     "shot_saved": 17,
      "boundary": 6
     }
    ],
@@ -623,19 +616,17 @@
    ],
    "turnoverTypes": [
     {
-     "secured": 48,
+     "shot_saved": 40,
      "nth_tackle": 37,
-     "interception": 22,
-     "shot_saved": 18,
-     "loose_ball": 8,
+     "interception": 44,
+     "loose_ball": 12,
      "boundary": 1
     },
     {
-     "loose_ball": 9,
+     "loose_ball": 15,
      "nth_tackle": 38,
-     "secured": 51,
-     "shot_saved": 19,
-     "interception": 14,
+     "shot_saved": 37,
+     "interception": 41,
      "zone_residence": 1,
      "boundary": 5
     }
@@ -796,19 +787,17 @@
    "turnoverTypes": [
     {
      "nth_tackle": 32,
-     "secured": 60,
-     "loose_ball": 3,
-     "shot_saved": 19,
-     "interception": 29,
+     "interception": 82,
+     "loose_ball": 5,
+     "shot_saved": 24,
      "boundary": 7
     },
     {
-     "secured": 63,
-     "shot_saved": 23,
+     "interception": 37,
+     "shot_saved": 58,
      "nth_tackle": 32,
-     "interception": 12,
      "boundary": 6,
-     "loose_ball": 7
+     "loose_ball": 10
     }
    ],
    "possessions": [
@@ -967,19 +956,17 @@
    "turnoverTypes": [
     {
      "nth_tackle": 18,
-     "secured": 59,
-     "interception": 13,
+     "shot_saved": 44,
+     "interception": 49,
      "zone_residence": 2,
-     "loose_ball": 9,
-     "shot_saved": 27,
+     "loose_ball": 15,
      "boundary": 3
     },
     {
      "boundary": 7,
-     "shot_saved": 8,
-     "interception": 24,
-     "secured": 50,
-     "loose_ball": 4,
+     "shot_saved": 24,
+     "interception": 57,
+     "loose_ball": 5,
      "nth_tackle": 46,
      "zone_residence": 1
     }
@@ -1141,18 +1128,16 @@
    "turnoverTypes": [
     {
      "nth_tackle": 51,
-     "secured": 39,
-     "interception": 16,
-     "shot_saved": 10,
+     "interception": 39,
+     "shot_saved": 22,
      "boundary": 4,
-     "loose_ball": 4
+     "loose_ball": 8
     },
     {
-     "interception": 15,
-     "secured": 39,
+     "interception": 36,
+     "loose_ball": 7,
      "nth_tackle": 40,
-     "shot_saved": 21,
-     "loose_ball": 6,
+     "shot_saved": 38,
      "boundary": 4,
      "zone_residence": 1
     }
@@ -1311,21 +1296,19 @@
    ],
    "turnoverTypes": [
     {
-     "secured": 62,
-     "interception": 19,
+     "interception": 70,
+     "loose_ball": 12,
      "nth_tackle": 32,
-     "loose_ball": 8,
      "boundary": 8,
-     "shot_saved": 26
+     "shot_saved": 33
     },
     {
-     "secured": 60,
+     "interception": 54,
      "nth_tackle": 38,
-     "interception": 21,
-     "loose_ball": 8,
+     "loose_ball": 16,
      "boundary": 7,
-     "zone_residence": 1,
-     "shot_saved": 17
+     "shot_saved": 36,
+     "zone_residence": 1
     }
    ],
    "possessions": [
@@ -1483,21 +1466,19 @@
    ],
    "turnoverTypes": [
     {
-     "interception": 16,
+     "interception": 49,
      "nth_tackle": 23,
-     "secured": 48,
-     "shot_saved": 40,
+     "shot_saved": 49,
      "boundary": 6,
-     "loose_ball": 7,
+     "loose_ball": 13,
      "zone_residence": 1
     },
     {
-     "secured": 58,
+     "interception": 68,
      "nth_tackle": 38,
-     "interception": 24,
-     "shot_saved": 16,
+     "shot_saved": 24,
      "boundary": 5,
-     "loose_ball": 4,
+     "loose_ball": 10,
      "zone_residence": 1
     }
    ],
@@ -1660,18 +1641,16 @@
     {
      "nth_tackle": 35,
      "boundary": 3,
-     "loose_ball": 9,
-     "secured": 63,
-     "interception": 22,
-     "shot_saved": 11
+     "loose_ball": 14,
+     "interception": 65,
+     "shot_saved": 26
     },
     {
      "boundary": 6,
-     "secured": 70,
-     "interception": 21,
-     "loose_ball": 6,
+     "interception": 69,
+     "shot_saved": 41,
+     "loose_ball": 13,
      "nth_tackle": 23,
-     "shot_saved": 26,
      "zone_residence": 1
     }
    ],
@@ -1832,20 +1811,18 @@
    ],
    "turnoverTypes": [
     {
-     "secured": 61,
-     "interception": 23,
-     "loose_ball": 11,
-     "shot_saved": 35,
+     "loose_ball": 19,
+     "interception": 65,
+     "shot_saved": 46,
      "nth_tackle": 29,
      "boundary": 3
     },
     {
      "boundary": 6,
      "nth_tackle": 28,
-     "interception": 24,
-     "secured": 63,
-     "loose_ball": 9,
-     "shot_saved": 26
+     "interception": 71,
+     "loose_ball": 13,
+     "shot_saved": 38
     }
    ],
    "possessions": [
@@ -2006,22 +1983,20 @@
    "turnoverTypes": [
     {
      "nth_tackle": 35,
-     "secured": 59,
-     "interception": 26,
-     "shot_saved": 21,
+     "loose_ball": 7,
+     "interception": 70,
+     "shot_saved": 32,
      "zone_residence": 1,
-     "loose_ball": 3,
      "boundary": 1
     },
     {
-     "secured": 58,
+     "interception": 54,
      "nth_tackle": 26,
-     "interception": 21,
-     "shot_saved": 32,
+     "shot_saved": 56,
      "boundary": 3,
      "possession_expiry": 1,
      "zone_residence": 3,
-     "loose_ball": 1
+     "loose_ball": 2
     }
    ],
    "possessions": [
@@ -2180,19 +2155,17 @@
    ],
    "turnoverTypes": [
     {
-     "secured": 44,
+     "shot_saved": 68,
      "nth_tackle": 41,
-     "interception": 11,
-     "loose_ball": 5,
-     "shot_saved": 46,
+     "interception": 31,
+     "loose_ball": 7,
      "boundary": 3
     },
     {
      "nth_tackle": 37,
-     "secured": 80,
-     "shot_saved": 6,
-     "interception": 18,
-     "loose_ball": 7,
+     "interception": 83,
+     "loose_ball": 12,
+     "shot_saved": 16,
      "boundary": 6
     }
    ],
@@ -2352,19 +2325,17 @@
    ],
    "turnoverTypes": [
     {
-     "loose_ball": 6,
+     "loose_ball": 7,
      "nth_tackle": 39,
-     "secured": 53,
-     "interception": 19,
-     "shot_saved": 16,
+     "interception": 51,
+     "shot_saved": 36,
      "boundary": 5
     },
     {
-     "interception": 23,
-     "secured": 53,
-     "shot_saved": 28,
+     "interception": 56,
+     "shot_saved": 45,
      "nth_tackle": 29,
-     "loose_ball": 11,
+     "loose_ball": 14,
      "boundary": 1
     }
    ],
@@ -2524,21 +2495,19 @@
    ],
    "turnoverTypes": [
     {
-     "shot_saved": 24,
-     "interception": 28,
+     "shot_saved": 40,
+     "interception": 62,
      "nth_tackle": 32,
-     "secured": 53,
-     "loose_ball": 8,
+     "loose_ball": 11,
      "boundary": 7,
      "zone_residence": 1
     },
     {
-     "secured": 66,
+     "interception": 69,
      "boundary": 10,
      "nth_tackle": 34,
-     "shot_saved": 22,
-     "loose_ball": 4,
-     "interception": 17,
+     "shot_saved": 34,
+     "loose_ball": 6,
      "zone_residence": 1
     }
    ],
@@ -2697,20 +2666,18 @@
    ],
    "turnoverTypes": [
     {
-     "interception": 13,
-     "secured": 48,
+     "interception": 42,
+     "loose_ball": 8,
      "nth_tackle": 28,
      "zone_residence": 1,
      "boundary": 4,
-     "shot_saved": 29,
-     "loose_ball": 2
+     "shot_saved": 42
     },
     {
      "nth_tackle": 46,
-     "secured": 48,
-     "shot_saved": 12,
-     "interception": 21,
-     "loose_ball": 5,
+     "interception": 65,
+     "shot_saved": 15,
+     "loose_ball": 6,
      "boundary": 2
     }
    ],
@@ -2871,19 +2838,17 @@
    "turnoverTypes": [
     {
      "nth_tackle": 39,
-     "secured": 62,
-     "interception": 12,
-     "shot_saved": 10,
+     "interception": 53,
+     "shot_saved": 28,
+     "loose_ball": 9,
      "boundary": 7,
-     "loose_ball": 6,
      "zone_residence": 2
     },
     {
      "nth_tackle": 42,
-     "secured": 59,
-     "shot_saved": 19,
-     "interception": 24,
-     "loose_ball": 11,
+     "interception": 69,
+     "shot_saved": 29,
+     "loose_ball": 15,
      "boundary": 3
     }
    ],
@@ -3044,18 +3009,16 @@
    "turnoverTypes": [
     {
      "nth_tackle": 40,
-     "interception": 30,
-     "secured": 66,
-     "shot_saved": 15,
+     "interception": 82,
+     "shot_saved": 22,
      "boundary": 4,
-     "loose_ball": 9
+     "loose_ball": 16
     },
     {
-     "shot_saved": 54,
-     "secured": 36,
+     "shot_saved": 64,
+     "interception": 31,
      "nth_tackle": 32,
-     "interception": 7,
-     "loose_ball": 2,
+     "loose_ball": 4,
      "boundary": 6
     }
    ],
@@ -3213,22 +3176,20 @@
    ],
    "turnoverTypes": [
     {
-     "secured": 53,
+     "interception": 58,
      "boundary": 6,
-     "interception": 24,
-     "shot_saved": 30,
+     "shot_saved": 44,
      "possession_expiry": 1,
      "nth_tackle": 35,
-     "loose_ball": 7,
+     "loose_ball": 12,
      "zone_residence": 1
     },
     {
-     "secured": 78,
+     "interception": 83,
      "boundary": 5,
      "nth_tackle": 32,
-     "loose_ball": 4,
-     "shot_saved": 13,
-     "interception": 22
+     "shot_saved": 23,
+     "loose_ball": 11
     }
    ],
    "possessions": [
@@ -3387,20 +3348,18 @@
    ],
    "turnoverTypes": [
     {
-     "loose_ball": 7,
+     "loose_ball": 9,
      "nth_tackle": 30,
-     "shot_saved": 24,
-     "secured": 62,
-     "interception": 26,
+     "shot_saved": 39,
+     "interception": 71,
      "boundary": 7
     },
     {
-     "secured": 73,
-     "interception": 30,
+     "interception": 88,
+     "shot_saved": 27,
      "boundary": 6,
-     "shot_saved": 17,
      "nth_tackle": 26,
-     "loose_ball": 10
+     "loose_ball": 15
     }
    ],
    "possessions": [
