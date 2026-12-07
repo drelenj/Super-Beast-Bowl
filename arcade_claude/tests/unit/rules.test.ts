@@ -8,7 +8,7 @@ import * as C from '../../src/engine/constants';
 import { DIFFICULTY } from '../../src/engine/physics';
 import { NO_INTENT } from '../../src/engine/types';
 import type { Engine } from '../../src/engine/engine';
-import { mk, fieldOf, keeperOf, archerOf, place, goLive, stepUntil, runDead, idleDead, evs, lastEv, forceTackle, puppet, playMatch } from './rules_helpers';
+import { mk, fieldOf, keeperOf, archerOf, place, goLive, stepUntil, runDead, evs, lastEv, forceTackle, puppet, playMatch } from './rules_helpers';
 
 const SHORT = { periodLen: 60, otLen: 30 };
 const dirOf = (e: Engine, t: number) => e.teams[t].dir;

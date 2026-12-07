@@ -42,11 +42,11 @@
     ]
    },
    "moved": [
-    3.26,
-    1.74
+    3.47,
+    2.01
    ],
    "sameAthlete": true,
-   "v": 8.316820177648808,
+   "v": 8.945014589862902,
    "phase": "live"
   }
  },
@@ -58,7 +58,7 @@
     "stickSprint": true,
     "intentSprint": true
    },
-   "v": 11.739164611949542,
+   "v": 11.738000708253352,
    "top": 32.18688,
    "sprintLit": true,
    "phase": "live"
@@ -74,21 +74,21 @@
  },
  {
   "n": "multi-touch: stick held while PASS tapped with a second finger",
-  "ok": false,
+  "ok": true,
   "i": {
    "a0": {
     "att": 1,
     "tk": 0,
     "poss": 0,
-    "holderTeam": 1
-   },
-   "a1": {
-    "att": 1,
-    "tk": 2,
-    "poss": 0,
     "holderTeam": 0
    },
-   "cycles": 900
+   "a1": {
+    "att": 2,
+    "tk": 1,
+    "poss": 1,
+    "holderTeam": 1
+   },
+   "cycles": 595
   }
  },
  {
@@ -99,13 +99,13 @@
     "att": 1,
     "tk": 0,
     "poss": 0,
-    "holderTeam": 1
+    "holderTeam": 0
    },
    "a1": {
-    "att": 1,
-    "tk": 2,
-    "poss": 0,
-    "holderTeam": 0
+    "att": 2,
+    "tk": 1,
+    "poss": 1,
+    "holderTeam": 1
    }
   }
  },

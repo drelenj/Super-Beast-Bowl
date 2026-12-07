@@ -35,16 +35,16 @@
    "info": {
     "pos0": {
      "i": 5,
-     "x": -17.644500217567685,
-     "y": 0.10440491434485283
+     "x": -17.539804787041685,
+     "y": 0.05420304515584244
     },
     "jog": {
-     "x": -17.249782485014386,
-     "y": 2.347081961224764,
-     "v": 6.140143957132181
+     "x": -17.13541382311586,
+     "y": 2.1628909730424537,
+     "v": 6.253872905705578
     },
     "spr": {
-     "v": 7.455356802555581,
+     "v": 7.5217100703163515,
      "top": 32.18688,
      "sprint": true,
      "jogMax": 0
@@ -77,21 +77,21 @@
    "ok": true,
    "info": {
     "phase": "final",
-    "period": 4,
+    "period": 7,
     "score": [
      0,
-     4
+     2
     ],
-    "periodEnds": 4,
+    "periodEnds": 6,
     "finalVisible": true,
-    "scoreEv": 4,
+    "scoreEv": 2,
     "keeperSaves": [
-     2,
+     5,
      0
     ],
     "arrows": [
-     26,
-     2
+     18,
+     0
     ]
    }
   },
@@ -100,21 +100,21 @@
    "ok": true,
    "info": {
     "phase": "final",
-    "period": 4,
+    "period": 7,
     "score": [
      0,
-     4
+     2
     ],
-    "periodEnds": 4,
+    "periodEnds": 6,
     "finalVisible": true,
-    "scoreEv": 4,
+    "scoreEv": 2,
     "keeperSaves": [
-     2,
+     5,
      0
     ],
     "arrows": [
-     26,
-     2
+     18,
+     0
     ]
    }
   },

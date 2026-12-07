@@ -1,6 +1,6 @@
 # ARCADE-3 report: Super Beast Bowl arcade on FINAL3_K10 and the ratings-0.4 K10 roster
 
-Branch `claude/arcade-3` in `drelenj/Super-Beast-Bowl` (folder `arcade_claude/`). **Not pushed or merged to `main`**, which deploys GitHub Pages; that waits for DreLen. The Codex branch `codex/rb322-integration-discovery` is untouched. The simulator (`beastball_simulator`, `codex/rb-3-46c` @ `78e57427`) was read only.
+Branch `claude/arcade-3` in `drelenj/Super-Beast-Bowl` (folder `arcade_claude/`). Pushed to this branch only; **nothing pushed or merged to `main`**, which deploys GitHub Pages; that waits for DreLen. The Codex branch `codex/rb322-integration-discovery` is untouched. The simulator (`beastball_simulator`, `codex/rb-3-46c` @ `78e57427`) was read only.
 
 Status words: DESIGN COMPLETE / IMPLEMENTED / TESTED. Only DreLen ACCEPTS. **Arcade results are never simulator evidence.**
 
@@ -65,10 +65,10 @@ Deviations found while building, beyond the delta:
 | Lint | PASS |
 | Build (`vite build`) | PASS |
 | Unit tests (`npm test`) | 102 / 102 pass: 74 rules, 20 physics, 8 roster. Every rule mapped to its simulator source and test in `docs/RULE_MATRIX.md`. |
-| Smoke (`tests/smoke.cjs`, desktop + phone) | 28 / 28 PASS |
+| Smoke (`tests/smoke.cjs`, desktop + phone) | 27 / 27 PASS |
 | Browser check (`tests/browser_check.cjs`) | 16 / 16 PASS, including 1x / 8x / 64x playback giving the identical state hash, and 32x vs 64x full match giving the identical final score and hash |
-| Touch check (`tests/touch_check.cjs`, emulated iPhone) | TOUCH_RESULT |
-| Catch check (`tests/catch_check.cjs`) | 5 / 5 PASS: control switches to the intended receiver on all 12 human passes; 12 of 12 caught by catch-assist alone |
+| Touch check (`tests/touch_check.cjs`, emulated iPhone) | 15 / 15 PASS: joystick, sprint ring, two-finger stick + PASS and stick + TACKLE, other buttons, pause, run to final, rematch, portrait hint. (The two-finger PASS check failed once before the input buffer fix.) |
+| Catch check (`tests/catch_check.cjs`) | 5 / 5 PASS (the check now waits for the buffered release before reading the selection): control switches to the intended receiver on all 12 human passes; 12 of 12 caught by catch-assist alone |
 
 ## 20-match statistics (arcade only; not simulator evidence)
 

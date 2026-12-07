@@ -16,8 +16,12 @@ const results = []; const log = (n, ok, i) => { results.push({ n, ok, i }); cons
     const s = await S();
     if (s.phase === 'final' || s.phase === 'break') break;
     if ((s.phase === 'live' || s.phase === 'snap') && s.holderTeam === 0 && s.holder === s.sel) {
-      await p.keyboard.press('Space'); await p.waitForTimeout(120);
-      const r = await S();
+      await p.keyboard.press('Space');
+      // the press is buffered for 0.35 s (a carrier finishing a catch releases a little later): wait for the release,
+      // then two animation frames so the controller has run once after it, then read the selection
+      let r = await S();
+      for (let k = 0; k < 10 && !(r.holder < 0 && r.passId !== s.passId); k++) { await p.waitForTimeout(50); r = await S(); }
+      if (r.holder < 0 && r.passId !== s.passId) { await p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))); const r2 = await S(); if (r2.holder < 0 && r2.passId === r.passId) r = r2; }
       if (r.holder < 0 && r.receiver >= 0) {
         const switched = r.sel === r.receiver;
         // hands off the controls: wait for the outcome
