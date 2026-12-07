@@ -1,4 +1,4 @@
-// Shared setup for tests/unit/rules.test.ts (Rulebook 1.0 conformance tests of the ARCADE engine).
+// Shared setup for tests/unit/rules.test.ts (FINAL3_K10 conformance tests of the ARCADE engine).
 import { Engine } from '../../src/engine/engine';
 import { teamByName, defaultSettings } from '../../src/engine/match';
 import type { Athlete, Settings } from '../../src/engine/types';
@@ -17,10 +17,10 @@ export const archerOf = (e: Engine, team: number): Athlete => e.ath.find((a) => 
 
 export function place(a: Athlete, x: number, y: number) { a.x = x; a.y = y; a.px = x; a.py = y; a.vx = 0; a.vy = 0; }
 
-/** Put the engine in live play (Hunt over) with `team` in possession; optionally give the ball to `holder`. */
+/** Put the engine in live play with `team` in possession; optionally give the ball to `holder`. */
 export function goLive(e: Engine, team: number, holder?: Athlete) {
-  e.phase = 'live'; e.huntActive = false; e.restart = null; e.pending = null;
-  e.changePossession(team, 'test');
+  e.phase = 'live'; e.restart = null; e.pending = null; e.hold = null;
+  if (e.poss !== team) e.changePossession(team, 'test');
   if (holder) { e.setHolder(holder.idx, true); e.ball.x = holder.x; e.ball.y = holder.y; e.ball.z = 1; }
 }
 
@@ -50,6 +50,7 @@ export function forceTackle(x: number, y: number, prep: (e: Engine) => void = ()
     place(c, x, y); place(t, x + 0.6, y); t.vx = -6;
     goLive(e, 0, c);
     prep(e);
+    c.intent.contact = ''; t.intent.contact = 'drive';
     const before = e.events.length;
     e.tryTackle(t);
     if (e.events.slice(before).some((v) => v.type === 'tackle') && !c.injured) return { e, c, t, seed };

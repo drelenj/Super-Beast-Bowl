@@ -4,11 +4,13 @@ import { DT } from './engine/constants';
 import { Intent, NO_INTENT, Settings } from './engine/types';
 import { Renderer, fmtClock } from './render';
 import { touch, consumeTouchEdges, detectTouch, initTouch } from './touch';
-import { ballTraj, interceptAt, REACH } from './engine/intercept';
+import { ballTraj, interceptAt } from './engine/intercept';
+import { acquisitionRadius, vReach } from './engine/physics';
+import { FREEZE_POINTS_OT, FREEZE_POINTS_REG, ARROWS_PER_POSS } from './engine/constants';
 import { audio } from './audio';
 import { crestDataUrl, inkFor } from './ui/crest';
 import { introHtml, statsTable, matchStatsTable, topTable } from './ui/cards';
-import { rosterHtml, playerHtml, findPlayer, downloadTechExport } from './ui/roster';
+import { rosterHtml, playerHtml, findPlayer, downloadRatingsExport } from './ui/roster';
 import { tutorialCards, tutorialDone, markTutorialDone } from './ui/tutorial';
 for (const t of ['pointerdown', 'keydown'] as const) window.addEventListener(t, () => audio.unlock(), { once: true });
 
@@ -97,7 +99,7 @@ $('roPrev').onclick = () => { rosterIdx = (rosterIdx + TEAMS.length - 1) % TEAMS
 $('roNext').onclick = () => { rosterIdx = (rosterIdx + 1) % TEAMS.length; renderRoster(); };
 $('roBack').onclick = () => show(rosterReturn);
 $('plBack').onclick = () => show(playerReturn);
-$('roExport').onclick = () => downloadTechExport();
+$('roExport').onclick = () => downloadRatingsExport();
 $('mRosters').onclick = () => openRoster(app.home, 'scrMenu');
 $('selRosters').onclick = () => openRoster(app.pick === 1 ? app.away : app.home, 'scrSelect');
 const rowPid = (ev: Event) => ((ev.target as HTMLElement).closest('tr.prow') as HTMLElement | null)?.dataset.pid;
@@ -301,7 +303,7 @@ function humanControl(e: Engine, team: 0 | 1, b: Binding, padIdx: number) {
     else if (passer && passer.team !== team) {
       const traj = ballTraj(bl);
       let bestI = -1, bestT = 1e9;
-      for (const a of fieldMates) { if (a.frozenT > 0 || a.groundedT > 0) continue; const r = interceptAt(traj, 0, a.x, a.y, a.a.top * 0.85, REACH.field); if (r.t < bestT) { bestT = r.t; bestI = a.idx; } }
+      for (const a of fieldMates) { if (a.frozenT > 0 || a.groundedT > 0) continue; const r = interceptAt(traj, 0, a.x, a.y, a.a.top * 0.85, acquisitionRadius(a.body) * 0.8, vReach(a.body, a.a.jumpH)); if (r.t < bestT) { bestT = r.t; bestI = a.idx; } }
       if (bestI >= 0) T.selected = bestI;
     }
   }
@@ -314,7 +316,7 @@ function humanControl(e: Engine, team: 0 | 1, b: Binding, padIdx: number) {
   const it: Intent = { ...NO_INTENT(), mx, my, sprint: any(b.sprint) || !!pad?.sprint || !!tc?.sprintBtn || !!tc?.stickSprint };
   // catch assist: if you are the target of a pass and are not steering, you run onto the ball automatically
   if (!holder && bl.receiver === me.idx && Math.hypot(itBase.mx, itBase.my) < 0.15) {
-    const ic = interceptAt(ballTraj(bl), 0, me.x, me.y, me.a.top * 0.85, REACH.field + REACH.intendedBonus);
+    const ic = interceptAt(ballTraj(bl), 0, me.x, me.y, me.a.top * 0.85, acquisitionRadius(me.body), vReach(me.body, me.a.jumpH));
     const dx = ic.x - me.x, dy = ic.y - me.y, d = Math.hypot(dx, dy);
     if (d > 0.3) { const k = Math.min(1, d / 1.5); it.mx = dx / d * k; it.my = dy / d * k; it.sprint = d > 3; }
   }
@@ -333,7 +335,9 @@ function humanControl(e: Engine, team: 0 | 1, b: Binding, padIdx: number) {
     it.pass = best;
   }
   if ((hit(b.shoot) || pad?.shoot || tc?.shoot) && holder === me) it.shoot = true;
-  if (hit(b.tackle) || pad?.tackle || tc?.tackle) it.tackle = true;
+  if (hit(b.tackle) || pad?.tackle || tc?.tackle) { it.tackle = true; it.contact = it.sprint ? 'hit_stick' : 'drive'; }
+  // carrier contact: sprinting into contact runs through; otherwise he dodges
+  if (holder === me) it.contact = it.sprint ? 'run_through' : 'dodge';
   if (hit(b.fire) || pad?.fire || tc?.fire) {
     const archer = e.ath.find((a) => a.team === team && a.role === 'archer')!;
     const cands = e.ath.filter((o) => e.arrowLegal(archer, o));
@@ -351,6 +355,7 @@ function setTxt(id: string, s: string, html = false) { if (hudCache[id] === s) r
 function setCls(id: string, cls: string, on: boolean) { const k = id + '.' + cls; const v = on ? '1' : '0'; if (hudCache[k] === v) return; hudCache[k] = v; $(id).classList.toggle(cls, on); }
 const RING_C = 2 * Math.PI * 19;
 let lastHolder = -2, calloutT = 0, calloutHtml = '', calloutCol = '#fff';
+const archer = (e: Engine, team: number) => e.ath.find((a) => a.team === team && a.role === 'archer');
 function archerState(e: Engine, team: number) {
   const T = e.teams[team];
   const archer = e.ath.find((a) => a.team === team && a.role === 'archer');
@@ -363,20 +368,20 @@ function hud(e: Engine, dtReal: number) {
   for (const t of [0, 1]) {
     const T = e.teams[t];
     setTxt(`hsc${t}`, String(T.score));
-    setTxt(`ha${t}`, `ARROWS ${T.arrowsLeft}/15 · FREEZE ${T.freezesLeft}/5`);
+    setTxt(`ha${t}`, `ARROWS ${T.arrowsLeft}/${ARROWS_PER_POSS} · FREEZE PTS ${T.freezesLeft}/${e.period <= 4 ? FREEZE_POINTS_REG : FREEZE_POINTS_OT}`);
     ($(`hp${t}`) as HTMLElement).style.visibility = e.poss === t ? 'visible' : 'hidden';
     // Archer HUD chip for human teams
     if (T.human) {
       const s = archerState(e, t);
-      const msg = !s.quota ? (T.arrowsLeft <= 0 ? 'OUT OF ARROWS' : 'FREEZE QUOTA USED') : s.legal ? 'TARGET IN ZONE' : 'NO LEGAL TARGET';
-      setTxt(`arch${t}`, `ARCHER ${T.arrowsLeft} arrows · ${T.freezesLeft} freezes · <b>${msg}</b>`, true);
+      const msg = !s.quota ? (T.arrowsLeft <= 0 ? 'OUT OF ARROWS' : 'NO FREEZE POINTS') : s.legal ? 'TARGET IN ZONE' : 'NO LEGAL TARGET';
+      setTxt(`arch${t}`, `ARCHER ${T.arrowsLeft} arrows · ${T.freezesLeft} freeze pts${archer(e, t)?.draw ? ' · DRAWING' : ''} · <b>${msg}</b>`, true);
       setCls(`arch${t}`, 'on', true); setCls(`arch${t}`, 'ok', s.quota && s.legal); setCls(`arch${t}`, 'no', !(s.quota && s.legal));
       if (t === 0) setCls('tFire', 'dim', !(s.quota && s.legal));
     } else setCls(`arch${t}`, 'on', false);
   }
   setTxt('hper', e.period <= 4 ? `PERIOD ${e.period}` : e.period === 5 ? 'OVERTIME' : 'SUDDEN DEATH');
   setTxt('hclk', e.suddenDeath ? 'SD' : fmtClock(Math.ceil(e.clock)));
-  const phaseLbl = e.phase === 'snap' ? 'SNAP' : e.huntActive ? 'FIRST HUNT' : e.phase === 'live' ? 'LIVE' : e.phase === 'set' ? 'SET' : e.phase === 'dead' ? 'DEAD BALL' : '';
+  const phaseLbl = e.phase === 'snap' ? (e.restart?.kind === 'toss' ? 'TOSS-IN' : 'SNAP') : e.hold ? 'SNAP HOLD' : e.phase === 'live' ? 'LIVE' : e.phase === 'set' ? 'SET' : e.phase === 'dead' ? 'DEAD BALL' : '';
   setTxt('hplay', `${phaseLbl}${e.s.periodLen !== 600 ? ' · ACCEL' : ''}`);
   // play-clock ring (30 s, red under 8 s); shows the 10 s snap countdown in the snap phase
   const snap = e.phase === 'snap';

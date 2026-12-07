@@ -1,3 +1,5 @@
+> **SUPERSEDED (ARCADE-3).** tech-1.0 is retired: the arcade now uses the canon ratings-0.4 values from the roster workbook, and the generator and `data/tech_ratings.json` are deleted. Kept as a record of ARCADE-2 only.
+
 # Technical ratings: ARCADE-DERIVED, NOT CANON (tech-1.0)
 
 **Status: ARCADE-DERIVED, NOT CANON (tech-1.0).** The 19 technical ratings are invented for this arcade game by a

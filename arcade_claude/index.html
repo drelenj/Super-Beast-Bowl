@@ -273,7 +273,7 @@
     <button id="mRosters">Rosters and ratings</button>
     <div class="row2"><button id="mHow">How to play</button><button id="mControls">Controls</button><button id="mMute" class="icon mute" aria-label="Mute sound" title="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="son" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="soff" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   </div>
-  <div class="note">Separate TypeScript arcade implementation of the canon (Rulebook 1.0). Arcade results are not simulator evidence. Physical ratings are the locked canon values; technical ratings are ARCADE-DERIVED, NOT CANON. Team crests are original colour glyphs.</div>
+  <div class="note">Separate TypeScript arcade implementation of the canon as built in the simulator's FINAL3_K10 configuration. Arcade results are not simulator evidence. All ratings are the canon ratings-0.4 values from the roster workbook. Team crests are original colour glyphs.</div>
 </div>
 
 <div class="screen glass" id="scrSelect">
@@ -299,7 +299,7 @@
     <tr><td>Move</td><td><span class="kbd">W A S D</span> / arrows (1P)</td><td><span class="kbd">Arrows</span></td><td>Left stick / D-pad</td></tr>
     <tr><td>Sprint</td><td><span class="kbd">Shift</span></td><td><span class="kbd">Right Ctrl</span></td><td>RB / RT</td></tr>
     <tr><td>Pass / release (snap)</td><td><span class="kbd">Space</span></td><td><span class="kbd">Enter</span></td><td>A</td></tr>
-    <tr><td>Tackle (carrier only)</td><td><span class="kbd">J</span></td><td><span class="kbd">.</span></td><td>B</td></tr>
+    <tr><td>Tackle (sprint = hit stick) · carrier: sprint = run through, else dodge</td><td><span class="kbd">J</span></td><td><span class="kbd">.</span></td><td>B</td></tr>
     <tr><td>Switch athlete</td><td><span class="kbd">K</span></td><td><span class="kbd">,</span></td><td>Y</td></tr>
     <tr><td>Shoot at goal</td><td><span class="kbd">L</span></td><td><span class="kbd">/</span></td><td>X</td></tr>
     <tr><td>Archer aim &amp; fire (auto-aim)</td><td><span class="kbd">E</span></td><td><span class="kbd">'</span></td><td>LB</td></tr>
@@ -308,7 +308,7 @@
     <tr><td>Touch (phone / tablet)</td><td colspan="3">Left thumb: floating stick (push to the outer ring to sprint) · right thumb: PASS / SHOOT / TACKLE / SWITCH / ARCHER / SPRINT · II to pause · T.O. for a timeout</td></tr>
     <tr><td>Spectator: speed / camera</td><td><span class="kbd">1 2 3 4</span> <span class="kbd">C</span> <span class="kbd">N</span></td><td></td><td></td></tr>
   </table></div>
-  <div class="note">On defence a useful defender is auto-selected (nearest to the carrier); K switches to the teammate nearest the ball. Pass goes to the open teammate closest to the direction you are pushing, and you take over the receiver. The Archer may only shoot opponents inside the Archer's own half; 15 arrows and 5 freezes per match quota shown on the HUD.</div>
+  <div class="note">On defence a useful defender is auto-selected (nearest to the carrier); K switches to the teammate nearest the ball. Pass goes to the open teammate closest to the direction you are pushing, and you take over the receiver. Your Archer defends: arrows are legal only at a field player of the team in possession who is not frozen or immune and is outside both Keeper Zones. 5 arrows per opposing possession; 5 freeze points per period (3 in overtime): a carrier costs 2, anyone else 1. Each arrow is a draw-aim-release (about 2 s) that everyone can see. Snaps: the ball goes straight back; nobody crosses the neutral zone until it has travelled 5 m.</div>
   <button class="primary" id="ctrlBack">Back</button>
 </div>
 
@@ -352,7 +352,7 @@
 
 <div class="screen glass" id="scrRoster">
   <h2>ROSTERS</h2>
-  <div class="row"><button id="roPrev" class="icon" aria-label="Previous team">&lt;</button><select id="roTeam" aria-label="Team"></select><button id="roNext" class="icon" aria-label="Next team">&gt;</button><button id="roExport">Export tech ratings JSON</button><button class="primary" id="roBack">Back</button></div>
+  <div class="row"><button id="roPrev" class="icon" aria-label="Previous team">&lt;</button><select id="roTeam" aria-label="Team"></select><button id="roNext" class="icon" aria-label="Next team">&gt;</button><button id="roExport">Export ratings JSON</button><button class="primary" id="roBack">Back</button></div>
   <div class="optnote">Tap a player for details. Physical ratings are LOCKED canon values. Technical ratings are ARCADE-DERIVED, NOT CANON.</div>
   <div id="roBody"></div>
 </div>

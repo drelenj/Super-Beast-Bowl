@@ -8,7 +8,6 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
     "build:roster": "python3 -I scripts/build_roster.py",
-    "build:tech": "tsx scripts/build_tech.ts",
     "headless": "tsx scripts/headless.ts",
     "stats": "tsx scripts/stats20.ts",
     "test": "vitest run",

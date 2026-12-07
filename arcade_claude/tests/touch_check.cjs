@@ -66,14 +66,14 @@ const results = []; const log = (n, ok, i) => { results.push({ n, ok, i }); cons
     const st = await E(() => { const e = window.__arcade.engine; const sel = e.ath[e.teams[0].selected]; const h = e.ball.holder >= 0 ? e.ath[e.ball.holder] : null; return { phase: e.phase, mine: !!h && h.team === 0, ph: e.phase, sel: [sel.x, sel.y], tgt: h ? [h.x, h.y] : [e.ball.x, e.ball.y], over: e.phase === 'final' || e.phase === 'break' }; });
     if (st.over) break;
     // test hook: once a pass has been made, hand the ball to the opponent (a forced turnover) so there is a carrier to tackle
-    if (st.mine && passDone) { await E(() => { const e = window.__arcade.engine; const h = e.ball.holder >= 0 ? e.ath[e.ball.holder] : null; if (h && h.team === 0 && e.phase === 'live') e.turnover(1, h.x, h.y, 'test harness: force an opponent carrier'); }); await p.waitForTimeout(400); continue; }
+    if (st.mine && passDone) { await E(() => { const e = window.__arcade.engine; const h = e.ball.holder >= 0 ? e.ath[e.ball.holder] : null; if (h && h.team === 0 && e.phase === 'live') e.award(1, h.x, h.y, 'turnover', true); }); await p.waitForTimeout(400); continue; }
     if (st.mine) { // second finger taps PASS while finger 1 still holds the stick
       await touchEv('touchStart', [[1, 150, 300], [2, px, py]]); await p.waitForTimeout(80); await touchEv('touchEnd', [[1, 150, 300]]);
       multi = true; await p.waitForTimeout(500); const s2 = await stats(); passDone = s2.att > a0.att; continue;
     }
     // opponent carries the ball: harness puts the selected athlete next to the carrier (stick movement is covered above),
     // then finger 2 taps the real TACKLE button while finger 1 keeps holding the stick
-    const opp = await E(() => { const e = window.__arcade.engine; const h = e.ball.holder >= 0 ? e.ath[e.ball.holder] : null; if (!h || h.team === 0 || e.phase !== "live") return false; const a = e.ath[e.teams[0].selected]; a.x = h.x - 0.9; a.y = h.y; a.vx = a.vy = 0; return true; });
+    const opp = await E(() => { const e = window.__arcade.engine; const h = e.ball.holder >= 0 ? e.ath[e.ball.holder] : null; if (!h || h.team === 0 || e.phase !== "live") return false; const a = e.ath[e.teams[0].selected]; a.x = h.x + h.vx * 0.1 - 0.6; a.y = h.y + h.vy * 0.1; a.px = a.x; a.py = a.y; a.vx = a.vy = 0; a.stumbleT = 0; a.actT = 0; return true; });
     if (opp) { await touchEv('touchStart', [[1, 150, 300], [2, kx, ky]]); await p.waitForTimeout(60); await touchEv('touchEnd', [[1, 150, 300]]); await p.waitForTimeout(250); const s3 = await stats(); tackleDone = s3.tk > a0.tk; await touchEv('touchStart', [[1, 150, 300]]); continue; }
     await p.waitForTimeout(120);
   }
@@ -95,7 +95,7 @@ const results = []; const log = (n, ok, i) => { results.push({ n, ok, i }); cons
   log('resume returns to the match', !(await p.isVisible('#scrPause')) && (await E(() => window.__arcade.paused === false)), {});
 
   // --- run to final on accelerated clock; break + final screens usable by touch
-  await E(() => { window.__arcade.speed = 8; });
+  await E(() => { window.__arcade.speed = 32; });
   for (let k = 0; k < 400; k++) {
     const ph = await E(() => window.__arcade.engine.phase);
     if (ph === 'final') break;

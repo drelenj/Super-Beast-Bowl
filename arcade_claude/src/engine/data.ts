@@ -1,49 +1,29 @@
 import { PlayerData, PosCode, TeamData } from './types';
 
-/** ARCADE PLACEHOLDER: position -> behaviour line preference (0 back .. 1 forward). */
-export const LINE_PREF: Record<string, number> = { GRD: 0, TRP: 0.2, SEN: 0.35, TRK: 0.5, PDR: 0.6, HNT: 0.7, PFD: 0.8, SCT: 0.9, STR: 1 };
 export const POS_LABEL: Record<string, string> = {
-  STR: 'Striker (finisher)', SCT: 'Scout (wide receiver)', SEN: 'Sentinel (screen)', TRK: 'Tracker (pursuer)',
-  HNT: 'Hunter (ball hawk)', TRP: 'Trapper (interceptor)', GRD: 'Guard (goal-side)', PDR: 'Playdriver (passer)',
-  PFD: 'Power forward (carrier)', KPR: 'Keeper', ARC: 'Archer',
+  STR: 'Striker', SCT: 'Scout', SEN: 'Sentinel', TRK: 'Tracker', HNT: 'Hunter', TRP: 'Trapper', GRD: 'Guard',
+  PDR: 'Playdriver', PFD: 'Power forward', KPR: 'Keeper', ARC: 'Archer',
 };
-
-export function parseFormation(f: string): [number, number, number] {
-  const p = f.split(/[–\-]/).map((s) => parseInt(s, 10));
-  if (p.length === 3 && p.every((n) => n > 0) && p[0] + p[1] + p[2] === 10) return [p[0], p[1], p[2]];
-  return [3, 4, 3];
-}
+export const GROUP_LABEL: Record<string, string> = { D: 'Defender', R: 'Ranger', A: 'Attacker', KPR: 'Keeper', ARC: 'Archer' };
+const LINE: Record<string, number> = { D: 0, R: 1, A: 2 };
 
 export interface Lineup { field: { p: PlayerData; line: number; slotY: number }[]; keeper: PlayerData; archer: PlayerData; bench: PlayerData[] }
 
+/** Starters and the gameday bench exactly as selected by the roster build (top by Overall, as in the simulator).
+ *  Field starters are laid out by position group: Defenders at the back, Rangers in the middle, Attackers forward. */
 export function buildLineup(t: TeamData): Lineup {
-  const starters = t.players.filter((p) => p.role === 'Projected starter');
-  const keeper = starters.find((p) => p.pos === 'KPR') ?? t.players.find((p) => p.pos === 'KPR')!;
-  const archer = starters.find((p) => p.pos === 'ARC') ?? t.players.find((p) => p.pos === 'ARC')!;
-  let fieldP = starters.filter((p) => p.pos !== 'KPR' && p.pos !== 'ARC');
-  if (fieldP.length < 10) {
-    const extra = t.players.filter((p) => !starters.includes(p) && p.pos !== 'KPR' && p.pos !== 'ARC').sort((a, b) => b.ovr - a.ovr);
-    fieldP = fieldP.concat(extra.slice(0, 10 - fieldP.length));
-  }
-  fieldP = fieldP.slice(0, 10).sort((a, b) => (LINE_PREF[a.pos] ?? 0.5) - (LINE_PREF[b.pos] ?? 0.5) || a.id.localeCompare(b.id));
-  const [nb, nm, nf] = parseFormation(t.formation || starters[0]?.formation || '3–4–3');
-  const counts = [nb, nm, nf];
+  const byId = new Map(t.players.map((p) => [p.id, p]));
+  const starters = t.starters.map((id) => byId.get(id)!);
+  const keeper = starters.find((p) => p.pos === 'KPR')!;
+  const archer = starters.find((p) => p.pos === 'ARC')!;
+  const fieldP = starters.filter((p) => p.pos !== 'KPR' && p.pos !== 'ARC');
   const field: Lineup['field'] = [];
-  let k = 0;
-  for (let line = 0; line < 3; line++) {
-    const n = counts[line];
-    for (let i = 0; i < n; i++) {
-      const slotY = n === 1 ? 0 : -1 + (2 * i) / (n - 1);
-      field.push({ p: fieldP[k++], line, slotY });
-    }
+  for (const g of ['D', 'R', 'A']) {
+    const grp = fieldP.filter((p) => p.group === g).sort((a, b) => a.id.localeCompare(b.id));
+    grp.forEach((p, i) => field.push({ p, line: LINE[g], slotY: grp.length === 1 ? 0 : -1 + (2 * i) / (grp.length - 1) }));
   }
-  // gameday 22: the 12 starters plus 10 reserves, which must include a reserve Keeper and a reserve Archer
-  const used = new Set([keeper.id, archer.id, ...fieldP.map((p) => p.id)]);
-  const rest = t.players.filter((p) => !used.has(p.id)).sort((a, b) => (a.role === 'Outside projected 25' ? 1 : 0) - (b.role === 'Outside projected 25' ? 1 : 0) || b.ovr - a.ovr || a.id.localeCompare(b.id));
-  const rk = rest.find((p) => p.pos === 'KPR'), ra = rest.find((p) => p.pos === 'ARC');
-  const bench: PlayerData[] = [];
-  if (rk) bench.push(rk); if (ra) bench.push(ra);
-  for (const p of rest) { if (bench.length >= 10) break; if (p.pos !== 'KPR' && p.pos !== 'ARC') bench.push(p); }
+  const used = new Set(t.starters);
+  const bench = t.gameday.filter((id) => !used.has(id)).map((id) => byId.get(id)!);
   return { field, keeper, archer, bench };
 }
 

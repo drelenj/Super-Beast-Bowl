@@ -25,8 +25,10 @@ const E = (p, f, arg) => p.evaluate(f, arg);
   if (await p.isVisible('#scrIntro')) await p.click('#scrIntro'); // intro card: tap to start
   await p.waitForTimeout(1600);
   const st = await E(p, () => { const e = window.__arcade.engine; return { phase: e.phase, teams: e.teams.map((t) => t.data.franchise), n: e.ath.length, human: e.teams.map((t) => t.human) }; });
-  log('match starts (Human vs AI)', st.n === 24 && st.human[0] && !st.human[1], st);
-  // 2. human moves and sprints
+  log('match starts (Human vs AI)', st.n === 26 && st.human[0] && !st.human[1], st);
+  // 2. human moves and sprints (first get the ball live: the selected snapper cannot move before the snap; Space snaps)
+  for (let k = 0; k < 60; k++) { const ph = await E(p, () => window.__arcade.engine.phase); if (ph === 'live') break; if (ph === 'snap') await p.keyboard.press('Space'); await p.waitForTimeout(150); }
+  await p.waitForTimeout(600);
   const pos0 = await E(p, () => { const e = window.__arcade.engine; const a = e.ath[e.teams[0].selected]; return { i: a.idx, x: a.x, y: a.y }; });
   await p.keyboard.down('KeyS'); await p.waitForTimeout(700); await p.keyboard.up('KeyS');
   const jog = await E(p, (i) => { const a = window.__arcade.engine.ath[i]; return { x: a.x, y: a.y, v: Math.hypot(a.vx, a.vy) }; }, pos0.i);
@@ -48,12 +50,14 @@ const E = (p, f, arg) => p.evaluate(f, arg);
     passes = s.passAtt; tackles = s.tackles;
     if (s.phase === 'final') break;
     if (s.phase === 'break') { await p.click('#brSkip'); continue; }
+    // before the snap the neutral zone is closed: the harness waits instead of running a defender into it (offside)
+    if (!s.mine && s.phase !== 'live') { await p.waitForTimeout(150); continue; }
     // test hook: after the first pass, hand the ball to the opponent (forced turnover) so there is a carrier to tackle
-    if (s.mine && s.passAtt >= 1) { await E(p, () => { const e = window.__arcade.engine; const h = e.ball.holder >= 0 ? e.ath[e.ball.holder] : null; if (h && h.team === 0 && e.phase === 'live') e.turnover(1, h.x, h.y, 'test harness: force an opponent carrier'); }); await p.waitForTimeout(400); continue; }
+    if (s.mine && s.passAtt >= 1) { await E(p, () => { const e = window.__arcade.engine; const h = e.ball.holder >= 0 ? e.ath[e.ball.holder] : null; if (h && h.team === 0 && e.phase === 'live') e.award(1, h.x, h.y, 'turnover', true); }); await p.waitForTimeout(400); continue; }
     if (s.mine) { await p.keyboard.press('Space'); await p.waitForTimeout(250); continue; }
     // opponent carries the ball: harness puts the selected athlete next to the carrier (movement is covered by the check above),
     // then the REAL J key tackles
-    const opp = await E(p, () => { const e = window.__arcade.engine; const h = e.ball.holder >= 0 ? e.ath[e.ball.holder] : null; if (!h || h.team === 0 || e.phase !== 'live') return false; const a = e.ath[e.teams[0].selected]; a.x = h.x - 0.9; a.y = h.y; a.vx = a.vy = 0; return true; });
+    const opp = await E(p, () => { const e = window.__arcade.engine; const h = e.ball.holder >= 0 ? e.ath[e.ball.holder] : null; if (!h || h.team === 0 || e.phase !== 'live') return false; const a = e.ath[e.teams[0].selected]; a.x = h.x + h.vx * 0.1 - 0.6; a.y = h.y + h.vy * 0.1; a.px = a.x; a.py = a.y; a.vx = a.vy = 0; a.stumbleT = 0; a.actT = 0; return true; });
     if (opp) { await p.keyboard.press('KeyJ'); await p.waitForTimeout(250); continue; }
     const t = s.h || s.ball; const dx = t.x - s.sel.x, dy = t.y - s.sel.y;
     const keys = []; if (dx > 0.4) keys.push('KeyD'); if (dx < -0.4) keys.push('KeyA'); if (dy > 0.4) keys.push('KeyS'); if (dy < -0.4) keys.push('KeyW');
@@ -66,7 +70,7 @@ const E = (p, f, arg) => p.evaluate(f, arg);
   log('human tackle (J key; opponent carrier forced by a test hook, athlete placed beside them) grounds a carrier', ps.tackles > 0, ps);
   await p.screenshot({ path: SHOTS + '/04_play.png' });
   // 4. run the rest of the accelerated-clock match at 8x (spectator speed control), through breaks, to final
-  await E(p, () => { window.__arcade.speed = 8; });
+  await E(p, () => { window.__arcade.speed = 32; });
   for (let k = 0; k < 400; k++) {
     const ph = await E(p, () => window.__arcade.engine.phase);
     if (ph === 'final') break;
@@ -97,7 +101,7 @@ const E = (p, f, arg) => p.evaluate(f, arg);
       return { franchise: e.teams[t].data.franchise, athletes: A.length, keeper: A.find((a) => a.role === 'keeper').d.pos, archer: A.find((a) => a.role === 'archer').d.pos, shots: e.events.filter((v) => v.type === 'shot' && v.team === t).length, saves: s('saves'), arrows: s('arrows'), arrowHits: s('arrowHits'), possTime: Math.round(e.teams[t].possTime) }; };
     return { phase: e.phase, period: e.period, score: e.teams.map((t) => t.score), hash: e.hash(), checkpoints: e.checkpoints.slice(0, 3), ticks: e.tick, teams: [T(0), T(1)], humanInput: e.humanIntent }; });
   await p2.screenshot({ path: SHOTS + '/08_ava_final.png' });
-  log('AI vs AI full match Ala Marauders vs Xenar Ignite (browser, 64x)', ava.phase === 'final' && ava.period >= 4 && ava.teams.every((t) => t.athletes === 12 && t.keeper === 'KPR' && t.archer === 'ARC' && t.shots > 0 && t.saves > 0 && t.arrows > 0 && t.possTime > 0) && ava.humanInput.every((h) => h === null), ava);
+  log('AI vs AI full match Ala Marauders vs Xenar Ignite (browser, 64x)', ava.phase === 'final' && ava.period >= 4 && ava.teams.every((t) => t.athletes === 13 && t.keeper === 'KPR' && t.archer === 'ARC' && t.shots > 0 && t.saves > 0 && t.arrows > 0 && t.possTime > 0) && ava.humanInput.every((h) => h === null), ava);
   // 6. playback speed does not change the simulation: 1x vs 8x checkpoint at tick 3600
   const cp = [];
   for (const sp of [1, 8]) {

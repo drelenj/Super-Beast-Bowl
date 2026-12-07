@@ -3,31 +3,55 @@
   "matches": 20,
   "completed": 20,
   "overtime": 0,
-  "pointsPerMatch": 50.8,
-  "pointsFromPlayPct": 95.8,
-  "pointsFromAwardsPct": 4.2,
-  "arrowsLegal": 8734,
-  "arrowsIllegal": 48,
-  "illegalArrowPct": 0.55,
+  "pointsPerTeamPerMatch": 93.8,
+  "pointsPerMatch": 187.6,
+  "possessionsPerTeamPerMatch": 162.4,
+  "pointsPerPossession": 0.577,
+  "scoringSplitPointsPerMatch": {
+   "carry": 182.35,
+   "throw_20plus": 3.4,
+   "award": 0.6,
+   "throw_10to20": 0.45,
+   "own": 0.4,
+   "half": 0.35
+  },
+  "turnoversPerMatchByType": {
+   "secured": 116.5,
+   "nth_tackle": 68.45,
+   "shot_saved": 44.55,
+   "interception": 40.35,
+   "loose_ball": 12.55,
+   "boundary": 10,
+   "zone_residence": 1.05,
+   "possession_expiry": 0.1
+  },
   "perMatch": {
-   "goals": 23.6,
-   "shots": 110.3,
-   "passCompPct": 84.4,
-   "tackles": 408.4,
-   "saves": 66,
-   "interceptions": 176.8,
-   "freezes": 118.7,
-   "minors": 4.2,
+   "carryGoals": 26.05,
+   "thrownGoals": 1,
+   "ownGoals": 0.2,
+   "shots": 145.9,
+   "passCompPct": 92.4,
+   "tackles": 434.7,
+   "saves": 27.9,
+   "interceptions": 134.6,
+   "arrowsLegal": 101.7,
+   "arrowsIllegal": 1.2,
+   "freezes": 36.9,
+   "freezePoints": 39.5,
+   "draws": 217.8,
+   "drawAborts": 66.9,
+   "offsides": 0.1,
+   "tossIns": 16.3,
+   "blocks": 911.1,
+   "sheds": 468.1,
+   "evades": 186.4,
+   "handoffs": 186.8,
+   "minors": 2.1,
    "majors": 0,
-   "dqs": 0.05,
-   "turnovers": 137.9,
-   "timeouts": 5,
-   "subs": 2.4,
-   "injuries": 1.5,
-   "reviews": 0.35,
-   "tossIns": 119.8,
-   "carryGoals": 1.45,
-   "ownGoals": 0.7
+   "dqs": 0,
+   "timeouts": 5.7,
+   "subs": 167.2,
+   "injuries": 1.65
   }
  },
  "rows": [
@@ -35,30 +59,30 @@
    "home": "Ala Apex",
    "away": "Isu’Kari Sirenwings",
    "seed": 1000,
-   "scoring": "flat",
+   "scoring": "banded",
    "phase": "final",
    "period": 4,
-   "ticks": 229111,
-   "gameSeconds": 3818.5,
+   "ticks": 235076,
+   "gameSeconds": 3917.9,
    "score": [
-    22,
-    14
+    260,
+    42
    ],
    "winner": "Ala Apex",
-   "hash": "3f3a1573",
-   "eventHash": "acdc6019",
-   "events": 3858,
+   "hash": "afc33253",
+   "eventHash": "deaaf294",
+   "events": 7558,
    "pointsPlay": [
-    22,
-    14
+    259,
+    42
    ],
    "pointsAward": [
-    0,
+    1,
     0
    ],
    "arrowsLegal": [
-    247,
-    208
+    46,
+    35
    ],
    "arrowsIllegal": [
     0,
@@ -77,124 +101,167 @@
     0
    ],
    "turnovers": [
-    56,
-    73
+    132,
+    161
+   ],
+   "turnoverTypes": [
+    {
+     "interception": 13,
+     "secured": 41,
+     "nth_tackle": 38,
+     "loose_ball": 6,
+     "shot_saved": 33,
+     "boundary": 1
+    },
+    {
+     "interception": 21,
+     "boundary": 7,
+     "secured": 71,
+     "loose_ball": 4,
+     "nth_tackle": 48,
+     "shot_saved": 9,
+     "zone_residence": 1
+    }
+   ],
+   "possessions": [
+    169,
+    171
+   ],
+   "pointsBy": [
+    {
+     "carry": 259,
+     "half": 1
+    },
+    {
+     "carry": 42
+    }
+   ],
+   "freezePoints": [
+    20,
+    20
    ],
    "timeouts": [
     1,
-    3
+    4
    ],
    "subs": [
-    2,
-    1
+    87,
+    92
    ],
    "injuries": [
     0,
-    1
+    2
    ],
    "reviews": [
     0,
-    1
+    0
    ],
-   "possChanges": 520,
+   "possChanges": 336,
    "possSeconds": [
-    1223,
-    1172
+    1145,
+    1255
    ],
    "breakdown": [
     {
-     "carry": 0,
-     "thrown": 20,
-     "half": 0,
+     "carry": 259,
+     "thrown": 0,
+     "half": 1,
      "award": 0,
-     "own": 2,
-     "points": 22
+     "own": 0,
+     "points": 260
     },
     {
-     "carry": 0,
-     "thrown": 14,
+     "carry": 42,
+     "thrown": 0,
      "half": 0,
      "award": 0,
      "own": 0,
-     "points": 14
+     "points": 42
     }
    ],
    "perTeam": [
     {
-     "shots": 80,
-     "goals": 10,
-     "passAtt": 846,
-     "passComp": 717,
-     "tackles": 223,
-     "saves": 22,
-     "interceptions": 100,
-     "arrowHits": 87,
-     "drops": 171,
-     "onField": 12
+     "shots": 88,
+     "goals": 37,
+     "passAtt": 1003,
+     "passComp": 966,
+     "tackles": 244,
+     "saves": 4,
+     "interceptions": 83,
+     "arrowHits": 19,
+     "drops": 48,
+     "onField": 13
     },
     {
-     "shots": 36,
-     "goals": 7,
-     "passAtt": 784,
-     "passComp": 649,
-     "tackles": 188,
-     "saves": 49,
-     "interceptions": 90,
-     "arrowHits": 64,
-     "drops": 197,
-     "onField": 12
+     "shots": 59,
+     "goals": 6,
+     "passAtt": 1247,
+     "passComp": 1123,
+     "tackles": 236,
+     "saves": 14,
+     "interceptions": 38,
+     "arrowHits": 18,
+     "drops": 158,
+     "onField": 13
     }
    ],
    "tally": {
-    "tossins": 112,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 0,
-    "ownGoals": 1
+    "tossins": 10,
+    "offsides": 1,
+    "dribbles": 24,
+    "handoffs": 222,
+    "blocks": 961,
+    "sheds": 479,
+    "evades": 182,
+    "draws": 171,
+    "aborts": 60,
+    "freezes": 37,
+    "carryGoals": 43,
+    "thrownGoals": 0,
+    "ownGoals": 0
    },
    "periodEnds": [
-    "End of P1 6-0",
-    "End of P2 12-6",
-    "End of P3 14-10",
-    "End of P4 22-14"
+    "End of P1 56-28",
+    "End of P2 119-28",
+    "End of P3 176-35",
+    "End of P4 260-42"
    ]
   },
   {
    "home": "Garvian Guardians",
    "away": "Ndumba Specters",
    "seed": 1001,
-   "scoring": "flat",
+   "scoring": "banded",
    "phase": "final",
    "period": 4,
-   "ticks": 236591,
-   "gameSeconds": 3943.2,
+   "ticks": 228471,
+   "gameSeconds": 3807.9,
    "score": [
-    28,
-    11
+    139,
+    59
    ],
    "winner": "Garvian Guardians",
-   "hash": "1cb4100a",
-   "eventHash": "b859642a",
-   "events": 3783,
+   "hash": "263703eb",
+   "eventHash": "3e2c7ee7",
+   "events": 7528,
    "pointsPlay": [
-    28,
-    8
+    139,
+    59
    ],
    "pointsAward": [
     0,
-    3
+    0
    ],
    "arrowsLegal": [
-    162,
-    218
+    50,
+    58
    ],
    "arrowsIllegal": [
-    1,
-    1
+    2,
+    2
    ],
    "minors": [
-    3,
+    2,
     2
    ],
    "majors": [
@@ -206,124 +273,169 @@
     0
    ],
    "turnovers": [
-    57,
-    72
+    150,
+    161
+   ],
+   "turnoverTypes": [
+    {
+     "secured": 65,
+     "interception": 24,
+     "shot_saved": 26,
+     "nth_tackle": 26,
+     "boundary": 7,
+     "loose_ball": 2
+    },
+    {
+     "nth_tackle": 35,
+     "secured": 73,
+     "shot_saved": 23,
+     "boundary": 10,
+     "loose_ball": 6,
+     "interception": 13,
+     "zone_residence": 1
+    }
+   ],
+   "possessions": [
+    172,
+    173
+   ],
+   "pointsBy": [
+    {
+     "carry": 133,
+     "own": 2,
+     "throw_20plus": 4
+    },
+    {
+     "carry": 56,
+     "throw_10to20": 3
+    }
+   ],
+   "freezePoints": [
+    20,
+    20
    ],
    "timeouts": [
-    1,
+    2,
     4
    ],
    "subs": [
-    1,
-    2
+    91,
+    66
    ],
    "injuries": [
-    1,
-    0
+    2,
+    1
    ],
    "reviews": [
     0,
     0
    ],
-   "possChanges": 513,
+   "possChanges": 340,
    "possSeconds": [
-    1286,
-    1109
+    1217,
+    1183
    ],
    "breakdown": [
     {
-     "carry": 2,
-     "thrown": 22,
+     "carry": 133,
+     "thrown": 4,
      "half": 0,
      "award": 0,
-     "own": 4,
-     "points": 28
+     "own": 2,
+     "points": 139
     },
     {
-     "carry": 0,
-     "thrown": 8,
-     "half": 3,
+     "carry": 56,
+     "thrown": 3,
+     "half": 0,
      "award": 0,
      "own": 0,
-     "points": 11
+     "points": 59
     }
    ],
    "perTeam": [
     {
-     "shots": 63,
-     "goals": 12,
-     "passAtt": 847,
-     "passComp": 718,
-     "tackles": 219,
-     "saves": 16,
-     "interceptions": 101,
-     "arrowHits": 56,
-     "drops": 216,
-     "onField": 12
+     "shots": 51,
+     "goals": 20,
+     "passAtt": 1185,
+     "passComp": 1082,
+     "tackles": 231,
+     "saves": 11,
+     "interceptions": 77,
+     "arrowHits": 19,
+     "drops": 192,
+     "onField": 13
     },
     {
-     "shots": 31,
-     "goals": 4,
-     "passAtt": 800,
-     "passComp": 656,
-     "tackles": 190,
-     "saves": 38,
-     "interceptions": 80,
-     "arrowHits": 57,
-     "drops": 200,
-     "onField": 12
+     "shots": 50,
+     "goals": 9,
+     "passAtt": 1140,
+     "passComp": 1033,
+     "tackles": 206,
+     "saves": 13,
+     "interceptions": 82,
+     "arrowHits": 20,
+     "drops": 166,
+     "onField": 13
     }
    ],
    "tally": {
-    "tossins": 141,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 1,
-    "ownGoals": 2
+    "tossins": 24,
+    "offsides": 0,
+    "dribbles": 19,
+    "handoffs": 162,
+    "blocks": 972,
+    "sheds": 511,
+    "evades": 154,
+    "draws": 225,
+    "aborts": 58,
+    "freezes": 39,
+    "carryGoals": 27,
+    "thrownGoals": 2,
+    "ownGoals": 1
    },
    "periodEnds": [
-    "End of P1 6-2",
-    "End of P2 14-4",
-    "End of P3 24-7",
-    "End of P4 28-11"
+    "End of P1 30-10",
+    "End of P2 72-10",
+    "End of P3 111-31",
+    "End of P4 139-59"
    ]
   },
   {
    "home": "Khemara Sunscourge",
    "away": "Zafiren Tidewings",
    "seed": 1002,
-   "scoring": "flat",
+   "scoring": "banded",
    "phase": "final",
    "period": 4,
-   "ticks": 238234,
-   "gameSeconds": 3970.6,
+   "ticks": 223970,
+   "gameSeconds": 3732.8,
    "score": [
-    39,
-    14
+    78,
+    154
    ],
-   "winner": "Khemara Sunscourge",
-   "hash": "a5580626",
-   "eventHash": "ed10d33c",
-   "events": 3796,
+   "winner": "Zafiren Tidewings",
+   "hash": "0d525604",
+   "eventHash": "2cbff257",
+   "events": 6825,
    "pointsPlay": [
-    36,
-    12
+    77,
+    154
    ],
    "pointsAward": [
-    3,
-    2
+    1,
+    0
    ],
    "arrowsLegal": [
-    130,
-    276
+    43,
+    77
    ],
    "arrowsIllegal": [
-    2,
-    2
+    0,
+    1
    ],
    "minors": [
-    3,
+    1,
     4
    ],
    "majors": [
@@ -335,124 +447,166 @@
     0
    ],
    "turnovers": [
-    60,
-    80
+    158,
+    146
+   ],
+   "turnoverTypes": [
+    {
+     "secured": 71,
+     "nth_tackle": 23,
+     "interception": 25,
+     "shot_saved": 29,
+     "loose_ball": 8,
+     "boundary": 2
+    },
+    {
+     "secured": 64,
+     "interception": 24,
+     "nth_tackle": 36,
+     "loose_ball": 5,
+     "shot_saved": 11,
+     "boundary": 6
+    }
+   ],
+   "possessions": [
+    170,
+    171
+   ],
+   "pointsBy": [
+    {
+     "carry": 77,
+     "half": 1
+    },
+    {
+     "carry": 154
+    }
+   ],
+   "freezePoints": [
+    20,
+    20
    ],
    "timeouts": [
-    1,
-    4
+    4,
+    2
    ],
    "subs": [
-    0,
-    0
+    88,
+    88
    ],
    "injuries": [
     0,
-    0
+    1
    ],
    "reviews": [
     0,
     0
    ],
-   "possChanges": 512,
+   "possChanges": 337,
    "possSeconds": [
-    1228,
-    1166
+    1211,
+    1189
    ],
    "breakdown": [
     {
-     "carry": 0,
-     "thrown": 36,
+     "carry": 77,
+     "thrown": 0,
      "half": 1,
-     "award": 2,
-     "own": 0,
-     "points": 39
-    },
-    {
-     "carry": 0,
-     "thrown": 12,
-     "half": 2,
      "award": 0,
      "own": 0,
-     "points": 14
+     "points": 78
+    },
+    {
+     "carry": 154,
+     "thrown": 0,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 154
     }
    ],
    "perTeam": [
     {
-     "shots": 93,
-     "goals": 18,
-     "passAtt": 752,
-     "passComp": 660,
-     "tackles": 226,
-     "saves": 12,
-     "interceptions": 103,
-     "arrowHits": 37,
-     "drops": 215,
-     "onField": 12
+     "shots": 89,
+     "goals": 11,
+     "passAtt": 1107,
+     "passComp": 1006,
+     "tackles": 217,
+     "saves": 10,
+     "interceptions": 85,
+     "arrowHits": 18,
+     "drops": 159,
+     "onField": 13
     },
     {
-     "shots": 23,
-     "goals": 6,
-     "passAtt": 781,
-     "passComp": 624,
-     "tackles": 171,
-     "saves": 55,
-     "interceptions": 67,
-     "arrowHits": 58,
-     "drops": 238,
-     "onField": 12
+     "shots": 36,
+     "goals": 22,
+     "passAtt": 1132,
+     "passComp": 1041,
+     "tackles": 199,
+     "saves": 17,
+     "interceptions": 86,
+     "arrowHits": 20,
+     "drops": 163,
+     "onField": 13
     }
    ],
    "tally": {
-    "tossins": 147,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 0,
+    "tossins": 17,
+    "offsides": 0,
+    "dribbles": 12,
+    "handoffs": 181,
+    "blocks": 552,
+    "sheds": 276,
+    "evades": 176,
+    "draws": 227,
+    "aborts": 58,
+    "freezes": 38,
+    "carryGoals": 33,
+    "thrownGoals": 0,
     "ownGoals": 0
    },
    "periodEnds": [
-    "End of P1 6-5",
-    "End of P2 16-7",
-    "End of P3 27-14",
-    "End of P4 39-14"
+    "End of P1 21-35",
+    "End of P2 42-91",
+    "End of P3 64-126",
+    "End of P4 78-154"
    ]
   },
   {
    "home": "Ursiria 65ers",
    "away": "Garahviq Immortals",
    "seed": 1003,
-   "scoring": "flat",
+   "scoring": "banded",
    "phase": "final",
    "period": 4,
-   "ticks": 235043,
-   "gameSeconds": 3917.4,
+   "ticks": 224591,
+   "gameSeconds": 3743.2,
    "score": [
-    22,
-    28
+    88,
+    84
    ],
-   "winner": "Garahviq Immortals",
-   "hash": "c791d795",
-   "eventHash": "23e07870",
-   "events": 3865,
+   "winner": "Ursiria 65ers",
+   "hash": "03710b9c",
+   "eventHash": "3413c85e",
+   "events": 7581,
    "pointsPlay": [
-    22,
-    28
+    88,
+    84
    ],
    "pointsAward": [
     0,
     0
    ],
    "arrowsLegal": [
-    235,
-    243
+    38,
+    33
    ],
    "arrowsIllegal": [
-    2,
+    0,
     0
    ],
    "minors": [
-    2,
+    0,
     0
    ],
    "majors": [
@@ -464,125 +618,168 @@
     0
    ],
    "turnovers": [
-    80,
-    76
+    134,
+    137
+   ],
+   "turnoverTypes": [
+    {
+     "secured": 48,
+     "nth_tackle": 37,
+     "interception": 22,
+     "shot_saved": 18,
+     "loose_ball": 8,
+     "boundary": 1
+    },
+    {
+     "loose_ball": 9,
+     "nth_tackle": 38,
+     "secured": 51,
+     "shot_saved": 19,
+     "interception": 14,
+     "zone_residence": 1,
+     "boundary": 5
+    }
+   ],
+   "possessions": [
+    151,
+    149
+   ],
+   "pointsBy": [
+    {
+     "carry": 84,
+     "throw_20plus": 4
+    },
+    {
+     "carry": 84
+    }
+   ],
+   "freezePoints": [
+    19,
+    20
    ],
    "timeouts": [
-    4,
-    2
+    3,
+    4
    ],
    "subs": [
-    2,
-    0
+    87,
+    56
    ],
    "injuries": [
     2,
-    0
+    1
    ],
    "reviews": [
     0,
-    1
+    0
    ],
-   "possChanges": 515,
+   "possChanges": 296,
    "possSeconds": [
-    1159,
-    1236
+    1226,
+    1174
    ],
    "breakdown": [
     {
-     "carry": 0,
-     "thrown": 20,
-     "half": 0,
-     "award": 0,
-     "own": 2,
-     "points": 22
-    },
-    {
-     "carry": 2,
-     "thrown": 26,
+     "carry": 84,
+     "thrown": 4,
      "half": 0,
      "award": 0,
      "own": 0,
-     "points": 28
+     "points": 88
+    },
+    {
+     "carry": 84,
+     "thrown": 0,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 84
     }
    ],
    "perTeam": [
     {
-     "shots": 39,
-     "goals": 10,
-     "passAtt": 755,
-     "passComp": 623,
-     "tackles": 209,
-     "saves": 31,
-     "interceptions": 75,
-     "arrowHits": 52,
-     "drops": 200,
-     "onField": 12
+     "shots": 76,
+     "goals": 13,
+     "passAtt": 1166,
+     "passComp": 1112,
+     "tackles": 224,
+     "saves": 14,
+     "interceptions": 48,
+     "arrowHits": 18,
+     "drops": 75,
+     "onField": 13
     },
     {
-     "shots": 51,
-     "goals": 14,
-     "passAtt": 822,
-     "passComp": 700,
+     "shots": 89,
+     "goals": 12,
+     "passAtt": 1093,
+     "passComp": 1028,
      "tackles": 218,
-     "saves": 18,
-     "interceptions": 105,
-     "arrowHits": 56,
-     "drops": 208,
-     "onField": 12
+     "saves": 9,
+     "interceptions": 50,
+     "arrowHits": 18,
+     "drops": 82,
+     "onField": 13
     }
    ],
    "tally": {
-    "tossins": 117,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 1,
-    "carryGoals": 1,
-    "ownGoals": 1
+    "tossins": 10,
+    "offsides": 0,
+    "dribbles": 6,
+    "handoffs": 195,
+    "blocks": 1175,
+    "sheds": 649,
+    "evades": 189,
+    "draws": 170,
+    "aborts": 63,
+    "freezes": 36,
+    "carryGoals": 24,
+    "thrownGoals": 1,
+    "ownGoals": 0
    },
    "periodEnds": [
-    "End of P1 4-10",
-    "End of P2 8-16",
-    "End of P3 18-24",
-    "End of P4 22-28"
+    "End of P1 35-21",
+    "End of P2 60-49",
+    "End of P3 67-63",
+    "End of P4 88-84"
    ]
   },
   {
    "home": "Ashkara Ignivars",
    "away": "Kasuf Bloodravens",
    "seed": 1004,
-   "scoring": "flat",
+   "scoring": "banded",
    "phase": "final",
    "period": 4,
-   "ticks": 231523,
-   "gameSeconds": 3858.7,
+   "ticks": 223100,
+   "gameSeconds": 3718.3,
    "score": [
-    34,
-    18
+    42,
+    88
    ],
-   "winner": "Ashkara Ignivars",
-   "hash": "73b3a525",
-   "eventHash": "b5759169",
-   "events": 3807,
+   "winner": "Kasuf Bloodravens",
+   "hash": "a54c2c03",
+   "eventHash": "220e8716",
+   "events": 7613,
    "pointsPlay": [
-    34,
-    16
+    42,
+    88
    ],
    "pointsAward": [
     0,
-    2
+    0
    ],
    "arrowsLegal": [
-    277,
-    189
+    59,
+    42
    ],
    "arrowsIllegal": [
-    2,
-    1
+    0,
+    0
    ],
    "minors": [
-    3,
-    1
+    0,
+    0
    ],
    "majors": [
     0,
@@ -593,124 +790,166 @@
     0
    ],
    "turnovers": [
-    61,
-    66
+    150,
+    143
+   ],
+   "turnoverTypes": [
+    {
+     "nth_tackle": 32,
+     "secured": 60,
+     "loose_ball": 3,
+     "shot_saved": 19,
+     "interception": 29,
+     "boundary": 7
+    },
+    {
+     "secured": 63,
+     "shot_saved": 23,
+     "nth_tackle": 32,
+     "interception": 12,
+     "boundary": 6,
+     "loose_ball": 7
+    }
+   ],
+   "possessions": [
+    158,
+    158
+   ],
+   "pointsBy": [
+    {
+     "carry": 42
+    },
+    {
+     "throw_20plus": 4,
+     "carry": 84
+    }
+   ],
+   "freezePoints": [
+    20,
+    19
    ],
    "timeouts": [
-    2,
-    4
+    4,
+    1
    ],
    "subs": [
-    0,
-    2
+    87,
+    85
    ],
    "injuries": [
     0,
-    1
+    2
    ],
    "reviews": [
-    1,
+    0,
     0
    ],
-   "possChanges": 518,
+   "possChanges": 312,
    "possSeconds": [
-    1177,
-    1218
+    1202,
+    1198
    ],
    "breakdown": [
     {
-     "carry": 2,
-     "thrown": 32,
+     "carry": 42,
+     "thrown": 0,
      "half": 0,
      "award": 0,
      "own": 0,
-     "points": 34
+     "points": 42
     },
     {
-     "carry": 0,
-     "thrown": 14,
-     "half": 2,
+     "carry": 84,
+     "thrown": 4,
+     "half": 0,
      "award": 0,
-     "own": 2,
-     "points": 18
+     "own": 0,
+     "points": 88
     }
    ],
    "perTeam": [
     {
-     "shots": 60,
-     "goals": 17,
-     "passAtt": 802,
-     "passComp": 661,
-     "tackles": 203,
-     "saves": 30,
-     "interceptions": 89,
-     "arrowHits": 97,
-     "drops": 158,
-     "onField": 12
+     "shots": 34,
+     "goals": 6,
+     "passAtt": 1117,
+     "passComp": 1012,
+     "tackles": 225,
+     "saves": 20,
+     "interceptions": 45,
+     "arrowHits": 19,
+     "drops": 204,
+     "onField": 13
     },
     {
-     "shots": 45,
-     "goals": 7,
-     "passAtt": 866,
-     "passComp": 728,
-     "tackles": 190,
-     "saves": 32,
-     "interceptions": 90,
-     "arrowHits": 40,
-     "drops": 205,
-     "onField": 12
+     "shots": 161,
+     "goals": 13,
+     "passAtt": 993,
+     "passComp": 945,
+     "tackles": 209,
+     "saves": 5,
+     "interceptions": 89,
+     "arrowHits": 18,
+     "drops": 69,
+     "onField": 13
     }
    ],
    "tally": {
-    "tossins": 123,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 1,
-    "ownGoals": 1
+    "tossins": 18,
+    "offsides": 0,
+    "dribbles": 1,
+    "handoffs": 179,
+    "blocks": 1085,
+    "sheds": 579,
+    "evades": 175,
+    "draws": 228,
+    "aborts": 80,
+    "freezes": 37,
+    "carryGoals": 18,
+    "thrownGoals": 1,
+    "ownGoals": 0
    },
    "periodEnds": [
-    "End of P1 8-5",
-    "End of P2 16-12",
-    "End of P3 30-18",
-    "End of P4 34-18"
+    "End of P1 21-18",
+    "End of P2 35-39",
+    "End of P3 35-53",
+    "End of P4 42-88"
    ]
   },
   {
    "home": "G’Yanka Vanagu",
    "away": "Priya Arpaqu",
    "seed": 1005,
-   "scoring": "flat",
+   "scoring": "banded",
    "phase": "final",
    "period": 4,
-   "ticks": 228846,
-   "gameSeconds": 3814.1,
+   "ticks": 217930,
+   "gameSeconds": 3632.2,
    "score": [
-    29,
-    4
+    70,
+    14
    ],
    "winner": "G’Yanka Vanagu",
-   "hash": "c649c4d7",
-   "eventHash": "d36c4a2f",
-   "events": 3642,
+   "hash": "ae79f3ca",
+   "eventHash": "8284ebf4",
+   "events": 7231,
    "pointsPlay": [
-    28,
-    4
+    67,
+    14
    ],
    "pointsAward": [
-    1,
+    3,
     0
    ],
    "arrowsLegal": [
-    142,
-    262
+    63,
+    59
    ],
    "arrowsIllegal": [
-    3,
-    1
+    0,
+    0
    ],
    "minors": [
-    3,
+    0,
     2
    ],
    "majors": [
@@ -722,124 +961,169 @@
     0
    ],
    "turnovers": [
-    43,
-    79
+    131,
+    140
+   ],
+   "turnoverTypes": [
+    {
+     "nth_tackle": 18,
+     "secured": 59,
+     "interception": 13,
+     "zone_residence": 2,
+     "loose_ball": 9,
+     "shot_saved": 27,
+     "boundary": 3
+    },
+    {
+     "boundary": 7,
+     "shot_saved": 8,
+     "interception": 24,
+     "secured": 50,
+     "loose_ball": 4,
+     "nth_tackle": 46,
+     "zone_residence": 1
+    }
+   ],
+   "possessions": [
+    144,
+    143
+   ],
+   "pointsBy": [
+    {
+     "carry": 63,
+     "award": 3,
+     "throw_20plus": 4
+    },
+    {
+     "carry": 14
+    }
+   ],
+   "freezePoints": [
+    20,
+    20
    ],
    "timeouts": [
-    0,
-    3
+    1,
+    2
    ],
    "subs": [
-    2,
-    1
+    88,
+    87
    ],
    "injuries": [
-    1,
+    0,
     0
    ],
    "reviews": [
-    0,
+    1,
     0
    ],
-   "possChanges": 480,
+   "possChanges": 283,
    "possSeconds": [
-    1226,
-    1169
+    1160,
+    1240
    ],
    "breakdown": [
     {
-     "carry": 0,
-     "thrown": 28,
-     "half": 1,
-     "award": 0,
+     "carry": 63,
+     "thrown": 4,
+     "half": 0,
+     "award": 3,
      "own": 0,
-     "points": 29
+     "points": 70
     },
     {
-     "carry": 0,
-     "thrown": 4,
+     "carry": 14,
+     "thrown": 0,
      "half": 0,
      "award": 0,
      "own": 0,
-     "points": 4
+     "points": 14
     }
    ],
    "perTeam": [
     {
-     "shots": 93,
-     "goals": 14,
-     "passAtt": 784,
-     "passComp": 697,
-     "tackles": 232,
-     "saves": 15,
-     "interceptions": 88,
-     "arrowHits": 40,
-     "drops": 166,
-     "onField": 12
+     "shots": 85,
+     "goals": 10,
+     "passAtt": 1091,
+     "passComp": 1025,
+     "tackles": 234,
+     "saves": 7,
+     "interceptions": 65,
+     "arrowHits": 19,
+     "drops": 104,
+     "onField": 13
     },
     {
-     "shots": 19,
+     "shots": 44,
      "goals": 2,
-     "passAtt": 802,
-     "passComp": 661,
-     "tackles": 149,
-     "saves": 60,
-     "interceptions": 65,
-     "arrowHits": 75,
-     "drops": 219,
-     "onField": 12
+     "passAtt": 1158,
+     "passComp": 1078,
+     "tackles": 178,
+     "saves": 17,
+     "interceptions": 57,
+     "arrowHits": 19,
+     "drops": 137,
+     "onField": 13
     }
    ],
    "tally": {
-    "tossins": 125,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
+    "tossins": 14,
+    "offsides": 0,
     "dribbles": 0,
-    "carryGoals": 0,
+    "handoffs": 176,
+    "blocks": 1025,
+    "sheds": 535,
+    "evades": 169,
+    "draws": 223,
+    "aborts": 48,
+    "freezes": 38,
+    "carryGoals": 11,
+    "thrownGoals": 1,
     "ownGoals": 0
    },
    "periodEnds": [
-    "End of P1 2-2",
-    "End of P2 15-2",
-    "End of P3 23-2",
-    "End of P4 29-4"
+    "End of P1 7-0",
+    "End of P2 28-14",
+    "End of P3 49-14",
+    "End of P4 70-14"
    ]
   },
   {
    "home": "Mbuya Ïmu Moonhawks",
    "away": "Ala Marauders",
    "seed": 1006,
-   "scoring": "flat",
+   "scoring": "banded",
    "phase": "final",
    "period": 4,
-   "ticks": 235915,
-   "gameSeconds": 3931.9,
+   "ticks": 228747,
+   "gameSeconds": 3812.5,
    "score": [
-    2,
-    70
+    119,
+    112
    ],
-   "winner": "Ala Marauders",
-   "hash": "1187c828",
-   "eventHash": "b3bd9ef2",
-   "events": 4004,
+   "winner": "Mbuya Ïmu Moonhawks",
+   "hash": "ab849cab",
+   "eventHash": "f33d8e5f",
+   "events": 7528,
    "pointsPlay": [
-    2,
-    68
+    119,
+    112
    ],
    "pointsAward": [
     0,
-    2
+    0
    ],
    "arrowsLegal": [
-    301,
-    155
+    57,
+    47
    ],
    "arrowsIllegal": [
     0,
     1
    ],
    "minors": [
-    3,
+    1,
     1
    ],
    "majors": [
@@ -851,124 +1135,166 @@
     0
    ],
    "turnovers": [
-    107,
-    47
+    124,
+    126
+   ],
+   "turnoverTypes": [
+    {
+     "nth_tackle": 51,
+     "secured": 39,
+     "interception": 16,
+     "shot_saved": 10,
+     "boundary": 4,
+     "loose_ball": 4
+    },
+    {
+     "interception": 15,
+     "secured": 39,
+     "nth_tackle": 40,
+     "shot_saved": 21,
+     "loose_ball": 6,
+     "boundary": 4,
+     "zone_residence": 1
+    }
+   ],
+   "possessions": [
+    144,
+    143
+   ],
+   "pointsBy": [
+    {
+     "carry": 119
+    },
+    {
+     "carry": 112
+    }
+   ],
+   "freezePoints": [
+    20,
+    20
    ],
    "timeouts": [
-    3,
-    0
+    4,
+    4
    ],
    "subs": [
-    3,
-    1
+    88,
+    88
    ],
    "injuries": [
-    2,
+    0,
     1
    ],
    "reviews": [
     0,
     0
    ],
-   "possChanges": 551,
+   "possChanges": 283,
    "possSeconds": [
-    1124,
-    1270
+    1200,
+    1200
    ],
    "breakdown": [
     {
-     "carry": 0,
-     "thrown": 2,
+     "carry": 119,
+     "thrown": 0,
      "half": 0,
      "award": 0,
      "own": 0,
-     "points": 2
+     "points": 119
     },
     {
-     "carry": 10,
-     "thrown": 56,
-     "half": 2,
+     "carry": 112,
+     "thrown": 0,
+     "half": 0,
      "award": 0,
-     "own": 2,
-     "points": 70
+     "own": 0,
+     "points": 112
     }
    ],
    "perTeam": [
     {
-     "shots": 12,
-     "goals": 1,
-     "passAtt": 852,
-     "passComp": 698,
-     "tackles": 140,
-     "saves": 68,
-     "interceptions": 71,
-     "arrowHits": 94,
-     "drops": 169,
-     "onField": 12
+     "shots": 86,
+     "goals": 17,
+     "passAtt": 1083,
+     "passComp": 1032,
+     "tackles": 217,
+     "saves": 9,
+     "interceptions": 43,
+     "arrowHits": 20,
+     "drops": 35,
+     "onField": 13
     },
     {
-     "shots": 123,
-     "goals": 33,
-     "passAtt": 847,
-     "passComp": 756,
-     "tackles": 287,
-     "saves": 6,
-     "interceptions": 105,
-     "arrowHits": 43,
-     "drops": 162,
-     "onField": 12
+     "shots": 112,
+     "goals": 16,
+     "passAtt": 1062,
+     "passComp": 991,
+     "tackles": 240,
+     "saves": 4,
+     "interceptions": 45,
+     "arrowHits": 16,
+     "drops": 64,
+     "onField": 13
     }
    ],
    "tally": {
-    "tossins": 110,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 5,
-    "ownGoals": 1
+    "tossins": 10,
+    "offsides": 0,
+    "dribbles": 25,
+    "handoffs": 168,
+    "blocks": 1139,
+    "sheds": 537,
+    "evades": 181,
+    "draws": 217,
+    "aborts": 69,
+    "freezes": 36,
+    "carryGoals": 33,
+    "thrownGoals": 0,
+    "ownGoals": 0
    },
    "periodEnds": [
-    "End of P1 0-16",
-    "End of P2 0-37",
-    "End of P3 2-52",
-    "End of P4 2-70"
+    "End of P1 21-21",
+    "End of P2 63-49",
+    "End of P3 91-91",
+    "End of P4 119-112"
    ]
   },
   {
    "home": "Xenar Ignite",
    "away": "Güunlekia Serpents",
    "seed": 1007,
-   "scoring": "flat",
+   "scoring": "banded",
    "phase": "final",
    "period": 4,
-   "ticks": 230152,
-   "gameSeconds": 3835.9,
+   "ticks": 227207,
+   "gameSeconds": 3786.8,
    "score": [
-    14,
-    34
+    39,
+    70
    ],
    "winner": "Güunlekia Serpents",
-   "hash": "92ea4646",
-   "eventHash": "9f6f0235",
-   "events": 3783,
+   "hash": "19e30a8e",
+   "eventHash": "41ae2e28",
+   "events": 7537,
    "pointsPlay": [
-    14,
-    32
+    39,
+    70
    ],
    "pointsAward": [
     0,
-    2
+    0
    ],
    "arrowsLegal": [
-    256,
-    183
+    60,
+    47
    ],
    "arrowsIllegal": [
-    1,
+    0,
     0
    ],
    "minors": [
-    3,
+    1,
     0
    ],
    "majors": [
@@ -980,641 +1306,168 @@
     0
    ],
    "turnovers": [
-    98,
-    44
+    155,
+    152
+   ],
+   "turnoverTypes": [
+    {
+     "secured": 62,
+     "interception": 19,
+     "nth_tackle": 32,
+     "loose_ball": 8,
+     "boundary": 8,
+     "shot_saved": 26
+    },
+    {
+     "secured": 60,
+     "nth_tackle": 38,
+     "interception": 21,
+     "loose_ball": 8,
+     "boundary": 7,
+     "zone_residence": 1,
+     "shot_saved": 17
+    }
+   ],
+   "possessions": [
+    164,
+    163
+   ],
+   "pointsBy": [
+    {
+     "carry": 35,
+     "throw_20plus": 4
+    },
+    {
+     "carry": 70
+    }
+   ],
+   "freezePoints": [
+    20,
+    20
    ],
    "timeouts": [
-    4,
-    1
+    3,
+    2
    ],
    "subs": [
-    1,
-    0
+    65,
+    90
    ],
    "injuries": [
-    0,
-    0
+    1,
+    1
    ],
    "reviews": [
     0,
     0
    ],
-   "possChanges": 504,
+   "possChanges": 323,
    "possSeconds": [
-    1068,
-    1327
+    1167,
+    1233
    ],
    "breakdown": [
     {
-     "carry": 0,
-     "thrown": 14,
+     "carry": 35,
+     "thrown": 4,
      "half": 0,
      "award": 0,
      "own": 0,
-     "points": 14
+     "points": 39
     },
     {
-     "carry": 2,
-     "thrown": 30,
-     "half": 2,
+     "carry": 70,
+     "thrown": 0,
+     "half": 0,
      "award": 0,
      "own": 0,
-     "points": 34
+     "points": 70
     }
    ],
    "perTeam": [
     {
-     "shots": 28,
-     "goals": 7,
-     "passAtt": 773,
-     "passComp": 651,
-     "tackles": 150,
-     "saves": 41,
-     "interceptions": 83,
-     "arrowHits": 74,
-     "drops": 199,
-     "onField": 12
+     "shots": 47,
+     "goals": 6,
+     "passAtt": 1156,
+     "passComp": 1025,
+     "tackles": 237,
+     "saves": 13,
+     "interceptions": 58,
+     "arrowHits": 18,
+     "drops": 180,
+     "onField": 13
     },
     {
-     "shots": 71,
-     "goals": 16,
-     "passAtt": 850,
-     "passComp": 733,
-     "tackles": 251,
-     "saves": 14,
-     "interceptions": 83,
-     "arrowHits": 48,
-     "drops": 235,
-     "onField": 12
+     "shots": 90,
+     "goals": 10,
+     "passAtt": 1156,
+     "passComp": 1083,
+     "tackles": 220,
+     "saves": 13,
+     "interceptions": 78,
+     "arrowHits": 19,
+     "drops": 65,
+     "onField": 13
     }
    ],
    "tally": {
-    "tossins": 114,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 1,
+    "tossins": 19,
+    "offsides": 1,
+    "dribbles": 30,
+    "handoffs": 200,
+    "blocks": 1018,
+    "sheds": 509,
+    "evades": 211,
+    "draws": 237,
+    "aborts": 70,
+    "freezes": 37,
+    "carryGoals": 15,
+    "thrownGoals": 1,
     "ownGoals": 0
    },
    "periodEnds": [
-    "End of P1 2-5",
-    "End of P2 6-16",
-    "End of P3 12-26",
-    "End of P4 14-34"
+    "End of P1 14-14",
+    "End of P2 21-35",
+    "End of P3 25-49",
+    "End of P4 39-70"
    ]
   },
   {
    "home": "Bryjeer Flame Devils",
    "away": "Lykessia Wolverines",
    "seed": 1008,
-   "scoring": "flat",
+   "scoring": "banded",
    "phase": "final",
    "period": 4,
-   "ticks": 231489,
-   "gameSeconds": 3858.2,
+   "ticks": 218368,
+   "gameSeconds": 3639.5,
    "score": [
-    30,
-    18
+    101,
+    56
    ],
    "winner": "Bryjeer Flame Devils",
-   "hash": "92aff47b",
-   "eventHash": "1a3c37e8",
-   "events": 3752,
+   "hash": "24320212",
+   "eventHash": "e5072230",
+   "events": 6752,
    "pointsPlay": [
-    30,
-    18
+    98,
+    56
    ],
    "pointsAward": [
-    0,
-    0
-   ],
-   "arrowsLegal": [
-    171,
-    254
-   ],
-   "arrowsIllegal": [
-    1,
-    1
-   ],
-   "minors": [
-    1,
-    1
-   ],
-   "majors": [
-    0,
-    0
-   ],
-   "dqs": [
-    0,
-    0
-   ],
-   "turnovers": [
-    57,
-    67
-   ],
-   "timeouts": [
-    2,
-    4
-   ],
-   "subs": [
-    1,
-    1
-   ],
-   "injuries": [
-    1,
-    1
-   ],
-   "reviews": [
-    0,
-    0
-   ],
-   "possChanges": 517,
-   "possSeconds": [
-    1262,
-    1133
-   ],
-   "breakdown": [
-    {
-     "carry": 2,
-     "thrown": 28,
-     "half": 0,
-     "award": 0,
-     "own": 0,
-     "points": 30
-    },
-    {
-     "carry": 0,
-     "thrown": 16,
-     "half": 0,
-     "award": 0,
-     "own": 2,
-     "points": 18
-    }
-   ],
-   "perTeam": [
-    {
-     "shots": 98,
-     "goals": 15,
-     "passAtt": 854,
-     "passComp": 747,
-     "tackles": 212,
-     "saves": 21,
-     "interceptions": 98,
-     "arrowHits": 37,
-     "drops": 184,
-     "onField": 12
-    },
-    {
-     "shots": 39,
-     "goals": 8,
-     "passAtt": 793,
-     "passComp": 640,
-     "tackles": 182,
-     "saves": 67,
-     "interceptions": 90,
-     "arrowHits": 62,
-     "drops": 154,
-     "onField": 12
-    }
-   ],
-   "tally": {
-    "tossins": 120,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 1,
-    "ownGoals": 1
-   },
-   "periodEnds": [
-    "End of P1 6-4",
-    "End of P2 16-4",
-    "End of P3 24-8",
-    "End of P4 30-18"
-   ]
-  },
-  {
-   "home": "Isu’Kari Sirenwings",
-   "away": "Wibatu Rangers",
-   "seed": 1009,
-   "scoring": "flat",
-   "phase": "final",
-   "period": 4,
-   "ticks": 232661,
-   "gameSeconds": 3877.7,
-   "score": [
-    46,
-    12
-   ],
-   "winner": "Isu’Kari Sirenwings",
-   "hash": "c18c1dbe",
-   "eventHash": "92c9a39c",
-   "events": 3875,
-   "pointsPlay": [
-    42,
-    12
-   ],
-   "pointsAward": [
-    4,
-    0
-   ],
-   "arrowsLegal": [
-    178,
-    248
-   ],
-   "arrowsIllegal": [
     3,
-    1
-   ],
-   "minors": [
-    3,
-    2
-   ],
-   "majors": [
-    0,
-    0
-   ],
-   "dqs": [
-    0,
-    0
-   ],
-   "turnovers": [
-    58,
-    102
-   ],
-   "timeouts": [
-    1,
-    4
-   ],
-   "subs": [
-    2,
-    0
-   ],
-   "injuries": [
-    2,
-    0
-   ],
-   "reviews": [
-    0,
-    0
-   ],
-   "possChanges": 507,
-   "possSeconds": [
-    1291,
-    1104
-   ],
-   "breakdown": [
-    {
-     "carry": 4,
-     "thrown": 38,
-     "half": 0,
-     "award": 4,
-     "own": 0,
-     "points": 46
-    },
-    {
-     "carry": 0,
-     "thrown": 10,
-     "half": 0,
-     "award": 0,
-     "own": 2,
-     "points": 12
-    }
-   ],
-   "perTeam": [
-    {
-     "shots": 64,
-     "goals": 21,
-     "passAtt": 895,
-     "passComp": 782,
-     "tackles": 259,
-     "saves": 24,
-     "interceptions": 77,
-     "arrowHits": 37,
-     "drops": 255,
-     "onField": 12
-    },
-    {
-     "shots": 39,
-     "goals": 5,
-     "passAtt": 736,
-     "passComp": 633,
-     "tackles": 171,
-     "saves": 36,
-     "interceptions": 83,
-     "arrowHits": 54,
-     "drops": 222,
-     "onField": 12
-    }
-   ],
-   "tally": {
-    "tossins": 103,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 2,
-    "ownGoals": 1
-   },
-   "periodEnds": [
-    "End of P1 14-8",
-    "End of P2 22-10",
-    "End of P3 36-10",
-    "End of P4 46-12"
-   ]
-  },
-  {
-   "home": "Ndumba Specters",
-   "away": "Bibi Nupi Barbarians",
-   "seed": 1010,
-   "scoring": "flat",
-   "phase": "final",
-   "period": 4,
-   "ticks": 227063,
-   "gameSeconds": 3784.4,
-   "score": [
-    14,
-    29
-   ],
-   "winner": "Bibi Nupi Barbarians",
-   "hash": "7694e1d3",
-   "eventHash": "d18892ee",
-   "events": 3752,
-   "pointsPlay": [
-    14,
-    28
-   ],
-   "pointsAward": [
-    0,
-    1
-   ],
-   "arrowsLegal": [
-    223,
-    242
-   ],
-   "arrowsIllegal": [
-    4,
-    1
-   ],
-   "minors": [
-    5,
-    1
-   ],
-   "majors": [
-    0,
-    0
-   ],
-   "dqs": [
-    0,
-    0
-   ],
-   "turnovers": [
-    64,
-    70
-   ],
-   "timeouts": [
-    3,
-    2
-   ],
-   "subs": [
-    2,
-    0
-   ],
-   "injuries": [
-    0,
-    0
-   ],
-   "reviews": [
-    0,
-    0
-   ],
-   "possChanges": 507,
-   "possSeconds": [
-    1111,
-    1283
-   ],
-   "breakdown": [
-    {
-     "carry": 2,
-     "thrown": 12,
-     "half": 0,
-     "award": 0,
-     "own": 0,
-     "points": 14
-    },
-    {
-     "carry": 2,
-     "thrown": 24,
-     "half": 1,
-     "award": 0,
-     "own": 2,
-     "points": 29
-    }
-   ],
-   "perTeam": [
-    {
-     "shots": 33,
-     "goals": 7,
-     "passAtt": 746,
-     "passComp": 623,
-     "tackles": 215,
-     "saves": 36,
-     "interceptions": 77,
-     "arrowHits": 63,
-     "drops": 203,
-     "onField": 12
-    },
-    {
-     "shots": 58,
-     "goals": 13,
-     "passAtt": 865,
-     "passComp": 744,
-     "tackles": 188,
-     "saves": 22,
-     "interceptions": 100,
-     "arrowHits": 87,
-     "drops": 193,
-     "onField": 12
-    }
-   ],
-   "tally": {
-    "tossins": 102,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 1,
-    "carryGoals": 2,
-    "ownGoals": 1
-   },
-   "periodEnds": [
-    "End of P1 8-5",
-    "End of P2 10-9",
-    "End of P3 10-23",
-    "End of P4 14-29"
-   ]
-  },
-  {
-   "home": "Zafiren Tidewings",
-   "away": "Hina’sola Hunters",
-   "seed": 1011,
-   "scoring": "flat",
-   "phase": "final",
-   "period": 4,
-   "ticks": 238092,
-   "gameSeconds": 3968.2,
-   "score": [
-    7,
-    30
-   ],
-   "winner": "Hina’sola Hunters",
-   "hash": "470efc69",
-   "eventHash": "54fff4fa",
-   "events": 3729,
-   "pointsPlay": [
-    6,
-    26
-   ],
-   "pointsAward": [
-    1,
-    4
-   ],
-   "arrowsLegal": [
-    248,
-    148
-   ],
-   "arrowsIllegal": [
-    2,
-    1
-   ],
-   "minors": [
-    3,
-    1
-   ],
-   "majors": [
-    0,
-    0
-   ],
-   "dqs": [
-    0,
-    0
-   ],
-   "turnovers": [
-    73,
-    59
-   ],
-   "timeouts": [
-    2,
-    1
-   ],
-   "subs": [
-    2,
-    2
-   ],
-   "injuries": [
-    1,
-    0
-   ],
-   "reviews": [
-    1,
-    1
-   ],
-   "possChanges": 514,
-   "possSeconds": [
-    1127,
-    1266
-   ],
-   "breakdown": [
-    {
-     "carry": 0,
-     "thrown": 6,
-     "half": 1,
-     "award": 0,
-     "own": 0,
-     "points": 7
-    },
-    {
-     "carry": 0,
-     "thrown": 24,
-     "half": 2,
-     "award": 2,
-     "own": 2,
-     "points": 30
-    }
-   ],
-   "perTeam": [
-    {
-     "shots": 14,
-     "goals": 3,
-     "passAtt": 764,
-     "passComp": 611,
-     "tackles": 195,
-     "saves": 53,
-     "interceptions": 60,
-     "arrowHits": 65,
-     "drops": 210,
-     "onField": 12
-    },
-    {
-     "shots": 75,
-     "goals": 12,
-     "passAtt": 821,
-     "passComp": 713,
-     "tackles": 220,
-     "saves": 9,
-     "interceptions": 106,
-     "arrowHits": 49,
-     "drops": 199,
-     "onField": 12
-    }
-   ],
-   "tally": {
-    "tossins": 148,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 0,
-    "ownGoals": 1
-   },
-   "periodEnds": [
-    "End of P1 2-2",
-    "End of P2 7-11",
-    "End of P3 7-22",
-    "End of P4 7-30"
-   ]
-  },
-  {
-   "home": "Garahviq Immortals",
-   "away": "Ndomiri Sentinels",
-   "seed": 1012,
-   "scoring": "flat",
-   "phase": "final",
-   "period": 4,
-   "ticks": 237706,
-   "gameSeconds": 3961.8,
-   "score": [
-    32,
-    26
-   ],
-   "winner": "Garahviq Immortals",
-   "hash": "d8f732ec",
-   "eventHash": "4e1c8c24",
-   "events": 3818,
-   "pointsPlay": [
-    30,
-    26
-   ],
-   "pointsAward": [
-    2,
     0
    ],
    "arrowsLegal": [
-    218,
-    237
+    52,
+    57
    ],
    "arrowsIllegal": [
     0,
-    1
+    0
    ],
    "minors": [
     0,
-    3
+    1
    ],
    "majors": [
     0,
@@ -1625,816 +1478,81 @@
     0
    ],
    "turnovers": [
-    68,
-    80
+    141,
+    146
    ],
-   "timeouts": [
-    4,
-    3
-   ],
-   "subs": [
-    1,
-    0
-   ],
-   "injuries": [
-    1,
-    0
-   ],
-   "reviews": [
-    0,
-    0
-   ],
-   "possChanges": 507,
-   "possSeconds": [
-    1211,
-    1184
-   ],
-   "breakdown": [
+   "turnoverTypes": [
     {
-     "carry": 0,
-     "thrown": 28,
-     "half": 0,
-     "award": 2,
-     "own": 2,
-     "points": 32
+     "interception": 16,
+     "nth_tackle": 23,
+     "secured": 48,
+     "shot_saved": 40,
+     "boundary": 6,
+     "loose_ball": 7,
+     "zone_residence": 1
     },
     {
-     "carry": 0,
-     "thrown": 26,
-     "half": 0,
-     "award": 0,
-     "own": 0,
-     "points": 26
+     "secured": 58,
+     "nth_tackle": 38,
+     "interception": 24,
+     "shot_saved": 16,
+     "boundary": 5,
+     "loose_ball": 4,
+     "zone_residence": 1
     }
    ],
-   "perTeam": [
+   "possessions": [
+    156,
+    158
+   ],
+   "pointsBy": [
     {
-     "shots": 64,
-     "goals": 14,
-     "passAtt": 850,
-     "passComp": 730,
-     "tackles": 227,
-     "saves": 10,
-     "interceptions": 84,
-     "arrowHits": 51,
-     "drops": 158,
-     "onField": 12
+     "carry": 91,
+     "throw_20plus": 4,
+     "throw_10to20": 3,
+     "award": 3
     },
     {
-     "shots": 28,
-     "goals": 13,
-     "passAtt": 814,
-     "passComp": 682,
-     "tackles": 196,
-     "saves": 41,
-     "interceptions": 72,
-     "arrowHits": 56,
-     "drops": 187,
-     "onField": 12
+     "carry": 56
     }
    ],
-   "tally": {
-    "tossins": 130,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 0,
-    "ownGoals": 1
-   },
-   "periodEnds": [
-    "End of P1 6-6",
-    "End of P2 10-14",
-    "End of P3 22-24",
-    "End of P4 32-26"
-   ]
-  },
-  {
-   "home": "Kasuf Bloodravens",
-   "away": "Yukïma Cowhands",
-   "seed": 1013,
-   "scoring": "flat",
-   "phase": "final",
-   "period": 4,
-   "ticks": 235190,
-   "gameSeconds": 3919.8,
-   "score": [
-    21,
+   "freezePoints": [
+    20,
     20
    ],
-   "winner": "Kasuf Bloodravens",
-   "hash": "d34cfa49",
-   "eventHash": "357cb904",
-   "events": 3807,
-   "pointsPlay": [
-    20,
-    16
-   ],
-   "pointsAward": [
-    1,
-    4
-   ],
-   "arrowsLegal": [
-    168,
-    239
-   ],
-   "arrowsIllegal": [
-    2,
-    1
-   ],
-   "minors": [
-    3,
-    3
-   ],
-   "majors": [
-    0,
-    0
-   ],
-   "dqs": [
-    0,
-    0
-   ],
-   "turnovers": [
-    78,
-    73
-   ],
-   "timeouts": [
-    3,
-    3
-   ],
-   "subs": [
-    1,
-    1
-   ],
-   "injuries": [
-    1,
-    1
-   ],
-   "reviews": [
-    0,
-    0
-   ],
-   "possChanges": 502,
-   "possSeconds": [
-    1242,
-    1151
-   ],
-   "breakdown": [
-    {
-     "carry": 4,
-     "thrown": 16,
-     "half": 1,
-     "award": 0,
-     "own": 0,
-     "points": 21
-    },
-    {
-     "carry": 2,
-     "thrown": 14,
-     "half": 2,
-     "award": 2,
-     "own": 0,
-     "points": 20
-    }
-   ],
-   "perTeam": [
-    {
-     "shots": 54,
-     "goals": 10,
-     "passAtt": 857,
-     "passComp": 740,
-     "tackles": 212,
-     "saves": 19,
-     "interceptions": 101,
-     "arrowHits": 41,
-     "drops": 211,
-     "onField": 12
-    },
-    {
-     "shots": 30,
-     "goals": 8,
-     "passAtt": 766,
-     "passComp": 627,
-     "tackles": 220,
-     "saves": 33,
-     "interceptions": 82,
-     "arrowHits": 45,
-     "drops": 266,
-     "onField": 12
-    }
-   ],
-   "tally": {
-    "tossins": 117,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 3,
-    "ownGoals": 0
-   },
-   "periodEnds": [
-    "End of P1 8-7",
-    "End of P2 13-12",
-    "End of P3 17-14",
-    "End of P4 21-20"
-   ]
-  },
-  {
-   "home": "Priya Arpaqu",
-   "away": "Dōmyu Dominators",
-   "seed": 1014,
-   "scoring": "flat",
-   "phase": "final",
-   "period": 4,
-   "ticks": 225669,
-   "gameSeconds": 3761.2,
-   "score": [
-    14,
-    35
-   ],
-   "winner": "Dōmyu Dominators",
-   "hash": "978c1e08",
-   "eventHash": "84cc263c",
-   "events": 3502,
-   "pointsPlay": [
-    14,
-    32
-   ],
-   "pointsAward": [
-    0,
-    3
-   ],
-   "arrowsLegal": [
-    247,
-    183
-   ],
-   "arrowsIllegal": [
-    1,
-    0
-   ],
-   "minors": [
-    2,
-    0
-   ],
-   "majors": [
-    0,
-    0
-   ],
-   "dqs": [
-    0,
-    0
-   ],
-   "turnovers": [
-    65,
-    49
-   ],
-   "timeouts": [
-    4,
-    2
-   ],
-   "subs": [
-    0,
-    3
-   ],
-   "injuries": [
-    0,
-    2
-   ],
-   "reviews": [
-    0,
-    0
-   ],
-   "possChanges": 476,
-   "possSeconds": [
-    1151,
-    1241
-   ],
-   "breakdown": [
-    {
-     "carry": 0,
-     "thrown": 14,
-     "half": 0,
-     "award": 0,
-     "own": 0,
-     "points": 14
-    },
-    {
-     "carry": 2,
-     "thrown": 28,
-     "half": 1,
-     "award": 2,
-     "own": 2,
-     "points": 35
-    }
-   ],
-   "perTeam": [
-    {
-     "shots": 30,
-     "goals": 7,
-     "passAtt": 770,
-     "passComp": 635,
-     "tackles": 144,
-     "saves": 40,
-     "interceptions": 79,
-     "arrowHits": 63,
-     "drops": 211,
-     "onField": 12
-    },
-    {
-     "shots": 65,
-     "goals": 15,
-     "passAtt": 751,
-     "passComp": 629,
-     "tackles": 195,
-     "saves": 15,
-     "interceptions": 97,
-     "arrowHits": 50,
-     "drops": 150,
-     "onField": 12
-    }
-   ],
-   "tally": {
-    "tossins": 135,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 1,
-    "ownGoals": 1
-   },
-   "periodEnds": [
-    "End of P1 0-6",
-    "End of P2 4-20",
-    "End of P3 10-27",
-    "End of P4 14-35"
-   ]
-  },
-  {
-   "home": "Ala Marauders",
-   "away": "Kalundu Shockwave",
-   "seed": 1015,
-   "scoring": "flat",
-   "phase": "final",
-   "period": 4,
-   "ticks": 230716,
-   "gameSeconds": 3845.3,
-   "score": [
-    42,
-    9
-   ],
-   "winner": "Ala Marauders",
-   "hash": "3cfcfa40",
-   "eventHash": "5b909dc0",
-   "events": 3991,
-   "pointsPlay": [
-    42,
-    8
-   ],
-   "pointsAward": [
-    0,
-    1
-   ],
-   "arrowsLegal": [
-    190,
-    278
-   ],
-   "arrowsIllegal": [
-    0,
-    0
-   ],
-   "minors": [
-    1,
-    0
-   ],
-   "majors": [
-    0,
-    0
-   ],
-   "dqs": [
-    0,
-    0
-   ],
-   "turnovers": [
-    47,
-    79
-   ],
-   "timeouts": [
-    1,
-    4
-   ],
-   "subs": [
-    0,
-    1
-   ],
-   "injuries": [
-    0,
-    1
-   ],
-   "reviews": [
-    0,
-    0
-   ],
-   "possChanges": 560,
-   "possSeconds": [
-    1246,
-    1149
-   ],
-   "breakdown": [
-    {
-     "carry": 4,
-     "thrown": 36,
-     "half": 0,
-     "award": 0,
-     "own": 2,
-     "points": 42
-    },
-    {
-     "carry": 0,
-     "thrown": 8,
-     "half": 1,
-     "award": 0,
-     "own": 0,
-     "points": 9
-    }
-   ],
-   "perTeam": [
-    {
-     "shots": 120,
-     "goals": 20,
-     "passAtt": 832,
-     "passComp": 714,
-     "tackles": 249,
-     "saves": 18,
-     "interceptions": 125,
-     "arrowHits": 57,
-     "drops": 142,
-     "onField": 12
-    },
-    {
-     "shots": 32,
-     "goals": 4,
-     "passAtt": 843,
-     "passComp": 669,
-     "tackles": 162,
-     "saves": 68,
-     "interceptions": 88,
-     "arrowHits": 62,
-     "drops": 189,
-     "onField": 12
-    }
-   ],
-   "tally": {
-    "tossins": 109,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 2,
-    "ownGoals": 1
-   },
-   "periodEnds": [
-    "End of P1 6-3",
-    "End of P2 20-5",
-    "End of P3 24-5",
-    "End of P4 42-9"
-   ]
-  },
-  {
-   "home": "Güunlekia Serpents",
-   "away": "Nuk’yl Chiefs",
-   "seed": 1016,
-   "scoring": "flat",
-   "phase": "final",
-   "period": 4,
-   "ticks": 240699,
-   "gameSeconds": 4011.7,
-   "score": [
-    44,
-    18
-   ],
-   "winner": "Güunlekia Serpents",
-   "hash": "69efc0f4",
-   "eventHash": "e012f98f",
-   "events": 3977,
-   "pointsPlay": [
-    42,
-    16
-   ],
-   "pointsAward": [
-    2,
-    2
-   ],
-   "arrowsLegal": [
-    201,
-    269
-   ],
-   "arrowsIllegal": [
-    1,
-    2
-   ],
-   "minors": [
-    3,
-    6
-   ],
-   "majors": [
-    0,
-    0
-   ],
-   "dqs": [
-    0,
-    0
-   ],
-   "turnovers": [
-    63,
-    98
-   ],
    "timeouts": [
     2,
     4
    ],
    "subs": [
-    1,
-    3
+    88,
+    87
    ],
    "injuries": [
-    1,
-    2
+    0,
+    0
    ],
    "reviews": [
     0,
     0
    ],
-   "possChanges": 539,
+   "possChanges": 310,
    "possSeconds": [
-    1263,
-    1132
+    1157,
+    1243
    ],
    "breakdown": [
     {
-     "carry": 2,
-     "thrown": 40,
-     "half": 2,
-     "award": 0,
-     "own": 0,
-     "points": 44
-    },
-    {
-     "carry": 2,
-     "thrown": 14,
-     "half": 2,
-     "award": 0,
-     "own": 0,
-     "points": 18
-    }
-   ],
-   "perTeam": [
-    {
-     "shots": 74,
-     "goals": 21,
-     "passAtt": 827,
-     "passComp": 704,
-     "tackles": 262,
-     "saves": 19,
-     "interceptions": 85,
-     "arrowHits": 58,
-     "drops": 203,
-     "onField": 12
-    },
-    {
-     "shots": 34,
-     "goals": 8,
-     "passAtt": 799,
-     "passComp": 661,
-     "tackles": 206,
-     "saves": 45,
-     "interceptions": 92,
-     "arrowHits": 69,
-     "drops": 162,
-     "onField": 12
-    }
-   ],
-   "tally": {
-    "tossins": 111,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 2,
-    "ownGoals": 0
-   },
-   "periodEnds": [
-    "End of P1 6-5",
-    "End of P2 23-15",
-    "End of P3 34-18",
-    "End of P4 44-18"
-   ]
-  },
-  {
-   "home": "Lykessia Wolverines",
-   "away": "Ala Apex",
-   "seed": 1017,
-   "scoring": "flat",
-   "phase": "final",
-   "period": 4,
-   "ticks": 223959,
-   "gameSeconds": 3732.7,
-   "score": [
-    6,
-    60
-   ],
-   "winner": "Ala Apex",
-   "hash": "da0e7ee4",
-   "eventHash": "6c6abd29",
-   "events": 3721,
-   "pointsPlay": [
-    6,
-    60
-   ],
-   "pointsAward": [
-    0,
-    0
-   ],
-   "arrowsLegal": [
-    278,
-    159
-   ],
-   "arrowsIllegal": [
-    0,
-    1
-   ],
-   "minors": [
-    1,
-    2
-   ],
-   "majors": [
-    0,
-    0
-   ],
-   "dqs": [
-    0,
-    0
-   ],
-   "turnovers": [
-    91,
-    29
-   ],
-   "timeouts": [
-    3,
-    0
-   ],
-   "subs": [
-    2,
-    0
-   ],
-   "injuries": [
-    1,
-    0
-   ],
-   "reviews": [
-    1,
-    1
-   ],
-   "possChanges": 490,
-   "possSeconds": [
-    1065,
-    1329
-   ],
-   "breakdown": [
-    {
-     "carry": 0,
-     "thrown": 6,
+     "carry": 91,
+     "thrown": 7,
      "half": 0,
-     "award": 0,
+     "award": 3,
      "own": 0,
-     "points": 6
+     "points": 101
     },
     {
-     "carry": 10,
-     "thrown": 50,
-     "half": 0,
-     "award": 0,
-     "own": 0,
-     "points": 60
-    }
-   ],
-   "perTeam": [
-    {
-     "shots": 20,
-     "goals": 3,
-     "passAtt": 748,
-     "passComp": 612,
-     "tackles": 115,
-     "saves": 93,
-     "interceptions": 68,
-     "arrowHits": 100,
-     "drops": 148,
-     "onField": 12
-    },
-    {
-     "shots": 139,
-     "goals": 30,
-     "passAtt": 833,
-     "passComp": 756,
-     "tackles": 247,
-     "saves": 15,
-     "interceptions": 88,
-     "arrowHits": 47,
-     "drops": 184,
-     "onField": 12
-    }
-   ],
-   "tally": {
-    "tossins": 101,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 5,
-    "ownGoals": 0
-   },
-   "periodEnds": [
-    "End of P1 0-16",
-    "End of P2 2-24",
-    "End of P3 4-42",
-    "End of P4 6-60"
-   ]
-  },
-  {
-   "home": "Wibatu Rangers",
-   "away": "Garvian Guardians",
-   "seed": 1018,
-   "scoring": "flat",
-   "phase": "final",
-   "period": 4,
-   "ticks": 237284,
-   "gameSeconds": 3954.7,
-   "score": [
-    15,
-    56
-   ],
-   "winner": "Garvian Guardians",
-   "hash": "ca5eb066",
-   "eventHash": "800dfb5f",
-   "events": 3951,
-   "pointsPlay": [
-    12,
-    56
-   ],
-   "pointsAward": [
-    3,
-    0
-   ],
-   "arrowsLegal": [
-    240,
-    153
-   ],
-   "arrowsIllegal": [
-    1,
-    5
-   ],
-   "minors": [
-    2,
-    7
-   ],
-   "majors": [
-    0,
-    0
-   ],
-   "dqs": [
-    0,
-    1
-   ],
-   "turnovers": [
-    87,
-    45
-   ],
-   "timeouts": [
-    4,
-    2
-   ],
-   "subs": [
-    1,
-    2
-   ],
-   "injuries": [
-    1,
-    1
-   ],
-   "reviews": [
-    0,
-    0
-   ],
-   "possChanges": 537,
-   "possSeconds": [
-    1128,
-    1268
-   ],
-   "breakdown": [
-    {
-     "carry": 0,
-     "thrown": 10,
-     "half": 3,
-     "award": 0,
-     "own": 2,
-     "points": 15
-    },
-    {
-     "carry": 2,
-     "thrown": 54,
+     "carry": 56,
+     "thrown": 0,
      "half": 0,
      "award": 0,
      "own": 0,
@@ -2443,77 +1561,1296 @@
    ],
    "perTeam": [
     {
-     "shots": 26,
-     "goals": 5,
-     "passAtt": 817,
-     "passComp": 663,
-     "tackles": 155,
-     "saves": 66,
+     "shots": 85,
+     "goals": 15,
+     "passAtt": 1042,
+     "passComp": 972,
+     "tackles": 214,
+     "saves": 6,
      "interceptions": 74,
-     "arrowHits": 56,
-     "drops": 217,
-     "onField": 12
+     "arrowHits": 19,
+     "drops": 87,
+     "onField": 13
     },
     {
-     "shots": 118,
-     "goals": 28,
-     "passAtt": 797,
-     "passComp": 710,
-     "tackles": 250,
-     "saves": 18,
-     "interceptions": 115,
-     "arrowHits": 38,
-     "drops": 184,
-     "onField": 12
+     "shots": 37,
+     "goals": 8,
+     "passAtt": 1210,
+     "passComp": 1117,
+     "tackles": 183,
+     "saves": 28,
+     "interceptions": 62,
+     "arrowHits": 19,
+     "drops": 219,
+     "onField": 13
     }
    ],
    "tally": {
-    "tossins": 128,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
+    "tossins": 18,
+    "offsides": 0,
     "dribbles": 0,
-    "carryGoals": 1,
-    "ownGoals": 1
+    "handoffs": 153,
+    "blocks": 638,
+    "sheds": 356,
+    "evades": 186,
+    "draws": 215,
+    "aborts": 60,
+    "freezes": 38,
+    "carryGoals": 21,
+    "thrownGoals": 2,
+    "ownGoals": 0
    },
    "periodEnds": [
-    "End of P1 0-6",
-    "End of P2 6-22",
-    "End of P3 11-38",
-    "End of P4 15-56"
+    "End of P1 25-21",
+    "End of P2 42-42",
+    "End of P3 56-49",
+    "End of P4 101-56"
    ]
   },
   {
-   "home": "Bibi Nupi Barbarians",
-   "away": "Khemara Sunscourge",
-   "seed": 1019,
-   "scoring": "flat",
+   "home": "Isu’Kari Sirenwings",
+   "away": "Wibatu Rangers",
+   "seed": 1009,
+   "scoring": "banded",
    "phase": "final",
    "period": 4,
-   "ticks": 233389,
-   "gameSeconds": 3889.8,
+   "ticks": 223348,
+   "gameSeconds": 3722.5,
    "score": [
-    40,
-    8
+    179,
+    110
+   ],
+   "winner": "Isu’Kari Sirenwings",
+   "hash": "1651d0a1",
+   "eventHash": "fd6aefb6",
+   "events": 7066,
+   "pointsPlay": [
+    179,
+    109
+   ],
+   "pointsAward": [
+    0,
+    1
+   ],
+   "arrowsLegal": [
+    62,
+    48
+   ],
+   "arrowsIllegal": [
+    1,
+    0
+   ],
+   "minors": [
+    3,
+    1
+   ],
+   "majors": [
+    0,
+    0
+   ],
+   "dqs": [
+    0,
+    0
+   ],
+   "turnovers": [
+    143,
+    153
+   ],
+   "turnoverTypes": [
+    {
+     "nth_tackle": 35,
+     "boundary": 3,
+     "loose_ball": 9,
+     "secured": 63,
+     "interception": 22,
+     "shot_saved": 11
+    },
+    {
+     "boundary": 6,
+     "secured": 70,
+     "interception": 21,
+     "loose_ball": 6,
+     "nth_tackle": 23,
+     "shot_saved": 26,
+     "zone_residence": 1
+    }
+   ],
+   "possessions": [
+    171,
+    171
+   ],
+   "pointsBy": [
+    {
+     "carry": 175,
+     "throw_20plus": 4
+    },
+    {
+     "carry": 105,
+     "half": 1,
+     "throw_20plus": 4
+    }
+   ],
+   "freezePoints": [
+    19,
+    18
+   ],
+   "timeouts": [
+    2,
+    4
+   ],
+   "subs": [
+    92,
+    88
+   ],
+   "injuries": [
+    3,
+    1
+   ],
+   "reviews": [
+    0,
+    0
+   ],
+   "possChanges": 338,
+   "possSeconds": [
+    1192,
+    1208
+   ],
+   "breakdown": [
+    {
+     "carry": 175,
+     "thrown": 4,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 179
+    },
+    {
+     "carry": 105,
+     "thrown": 4,
+     "half": 1,
+     "award": 0,
+     "own": 0,
+     "points": 110
+    }
+   ],
+   "perTeam": [
+    {
+     "shots": 66,
+     "goals": 26,
+     "passAtt": 1065,
+     "passComp": 955,
+     "tackles": 197,
+     "saves": 15,
+     "interceptions": 74,
+     "arrowHits": 19,
+     "drops": 136,
+     "onField": 13
+    },
+    {
+     "shots": 70,
+     "goals": 16,
+     "passAtt": 1156,
+     "passComp": 1047,
+     "tackles": 207,
+     "saves": 12,
+     "interceptions": 70,
+     "arrowHits": 16,
+     "drops": 115,
+     "onField": 13
+    }
+   ],
+   "tally": {
+    "tossins": 16,
+    "offsides": 0,
+    "dribbles": 47,
+    "handoffs": 174,
+    "blocks": 715,
+    "sheds": 379,
+    "evades": 208,
+    "draws": 240,
+    "aborts": 88,
+    "freezes": 35,
+    "carryGoals": 40,
+    "thrownGoals": 2,
+    "ownGoals": 0
+   },
+   "periodEnds": [
+    "End of P1 39-36",
+    "End of P2 88-54",
+    "End of P3 123-68",
+    "End of P4 179-110"
+   ]
+  },
+  {
+   "home": "Ndumba Specters",
+   "away": "Bibi Nupi Barbarians",
+   "seed": 1010,
+   "scoring": "banded",
+   "phase": "final",
+   "period": 4,
+   "ticks": 224116,
+   "gameSeconds": 3735.3,
+   "score": [
+    61,
+    102
    ],
    "winner": "Bibi Nupi Barbarians",
-   "hash": "203eb47c",
-   "eventHash": "f59305f6",
-   "events": 3857,
+   "hash": "c6beae19",
+   "eventHash": "a18cc6e0",
+   "events": 7276,
    "pointsPlay": [
-    40,
-    8
+    58,
+    102
+   ],
+   "pointsAward": [
+    3,
+    0
+   ],
+   "arrowsLegal": [
+    49,
+    42
+   ],
+   "arrowsIllegal": [
+    0,
+    0
+   ],
+   "minors": [
+    0,
+    1
+   ],
+   "majors": [
+    0,
+    0
+   ],
+   "dqs": [
+    0,
+    0
+   ],
+   "turnovers": [
+    162,
+    156
+   ],
+   "turnoverTypes": [
+    {
+     "secured": 61,
+     "interception": 23,
+     "loose_ball": 11,
+     "shot_saved": 35,
+     "nth_tackle": 29,
+     "boundary": 3
+    },
+    {
+     "boundary": 6,
+     "nth_tackle": 28,
+     "interception": 24,
+     "secured": 63,
+     "loose_ball": 9,
+     "shot_saved": 26
+    }
+   ],
+   "possessions": [
+    173,
+    173
+   ],
+   "pointsBy": [
+    {
+     "carry": 56,
+     "own": 2,
+     "award": 3
+    },
+    {
+     "carry": 98,
+     "throw_20plus": 4
+    }
+   ],
+   "freezePoints": [
+    20,
+    19
+   ],
+   "timeouts": [
+    4,
+    3
+   ],
+   "subs": [
+    66,
+    85
+   ],
+   "injuries": [
+    1,
+    1
+   ],
+   "reviews": [
+    0,
+    1
+   ],
+   "possChanges": 341,
+   "possSeconds": [
+    1159,
+    1241
+   ],
+   "breakdown": [
+    {
+     "carry": 56,
+     "thrown": 0,
+     "half": 0,
+     "award": 3,
+     "own": 2,
+     "points": 61
+    },
+    {
+     "carry": 98,
+     "thrown": 4,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 102
+    }
+   ],
+   "perTeam": [
+    {
+     "shots": 83,
+     "goals": 8,
+     "passAtt": 1056,
+     "passComp": 960,
+     "tackles": 214,
+     "saves": 14,
+     "interceptions": 79,
+     "arrowHits": 20,
+     "drops": 148,
+     "onField": 13
+    },
+    {
+     "shots": 52,
+     "goals": 15,
+     "passAtt": 1202,
+     "passComp": 1107,
+     "tackles": 211,
+     "saves": 24,
+     "interceptions": 72,
+     "arrowHits": 18,
+     "drops": 162,
+     "onField": 13
+    }
+   ],
+   "tally": {
+    "tossins": 19,
+    "offsides": 0,
+    "dribbles": 11,
+    "handoffs": 180,
+    "blocks": 853,
+    "sheds": 437,
+    "evades": 192,
+    "draws": 209,
+    "aborts": 80,
+    "freezes": 38,
+    "carryGoals": 22,
+    "thrownGoals": 1,
+    "ownGoals": 1
+   },
+   "periodEnds": [
+    "End of P1 9-32",
+    "End of P2 37-60",
+    "End of P3 37-74",
+    "End of P4 61-102"
+   ]
+  },
+  {
+   "home": "Zafiren Tidewings",
+   "away": "Hina’sola Hunters",
+   "seed": 1011,
+   "scoring": "banded",
+   "phase": "final",
+   "period": 4,
+   "ticks": 222142,
+   "gameSeconds": 3702.4,
+   "score": [
+    85,
+    88
+   ],
+   "winner": "Hina’sola Hunters",
+   "hash": "9d925c18",
+   "eventHash": "15cca515",
+   "events": 7451,
+   "pointsPlay": [
+    85,
+    88
    ],
    "pointsAward": [
     0,
     0
    ],
    "arrowsLegal": [
-    207,
-    271
+    60,
+    48
+   ],
+   "arrowsIllegal": [
+    0,
+    2
+   ],
+   "minors": [
+    1,
+    2
+   ],
+   "majors": [
+    0,
+    0
+   ],
+   "dqs": [
+    0,
+    0
+   ],
+   "turnovers": [
+    146,
+    145
+   ],
+   "turnoverTypes": [
+    {
+     "nth_tackle": 35,
+     "secured": 59,
+     "interception": 26,
+     "shot_saved": 21,
+     "zone_residence": 1,
+     "loose_ball": 3,
+     "boundary": 1
+    },
+    {
+     "secured": 58,
+     "nth_tackle": 26,
+     "interception": 21,
+     "shot_saved": 32,
+     "boundary": 3,
+     "possession_expiry": 1,
+     "zone_residence": 3,
+     "loose_ball": 1
+    }
+   ],
+   "possessions": [
+    160,
+    161
+   ],
+   "pointsBy": [
+    {
+     "carry": 77,
+     "throw_20plus": 8
+    },
+    {
+     "carry": 84,
+     "throw_20plus": 4
+    }
+   ],
+   "freezePoints": [
+    20,
+    19
+   ],
+   "timeouts": [
+    4,
+    3
+   ],
+   "subs": [
+    88,
+    87
+   ],
+   "injuries": [
+    1,
+    1
+   ],
+   "reviews": [
+    0,
+    0
+   ],
+   "possChanges": 317,
+   "possSeconds": [
+    1203,
+    1197
+   ],
+   "breakdown": [
+    {
+     "carry": 77,
+     "thrown": 8,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 85
+    },
+    {
+     "carry": 84,
+     "thrown": 4,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 88
+    }
+   ],
+   "perTeam": [
+    {
+     "shots": 53,
+     "goals": 13,
+     "passAtt": 1136,
+     "passComp": 1060,
+     "tackles": 200,
+     "saves": 23,
+     "interceptions": 59,
+     "arrowHits": 18,
+     "drops": 141,
+     "onField": 13
+    },
+    {
+     "shots": 102,
+     "goals": 13,
+     "passAtt": 1050,
+     "passComp": 970,
+     "tackles": 217,
+     "saves": 10,
+     "interceptions": 75,
+     "arrowHits": 16,
+     "drops": 122,
+     "onField": 13
+    }
+   ],
+   "tally": {
+    "tossins": 9,
+    "offsides": 0,
+    "dribbles": 17,
+    "handoffs": 201,
+    "blocks": 971,
+    "sheds": 518,
+    "evades": 182,
+    "draws": 249,
+    "aborts": 82,
+    "freezes": 34,
+    "carryGoals": 23,
+    "thrownGoals": 3,
+    "ownGoals": 0
+   },
+   "periodEnds": [
+    "End of P1 28-46",
+    "End of P2 49-67",
+    "End of P3 74-74",
+    "End of P4 85-88"
+   ]
+  },
+  {
+   "home": "Garahviq Immortals",
+   "away": "Ndomiri Sentinels",
+   "seed": 1012,
+   "scoring": "banded",
+   "phase": "final",
+   "period": 4,
+   "ticks": 225976,
+   "gameSeconds": 3766.3,
+   "score": [
+    59,
+    42
+   ],
+   "winner": "Garahviq Immortals",
+   "hash": "980d50bd",
+   "eventHash": "55238361",
+   "events": 7612,
+   "pointsPlay": [
+    59,
+    42
+   ],
+   "pointsAward": [
+    0,
+    0
+   ],
+   "arrowsLegal": [
+    62,
+    49
+   ],
+   "arrowsIllegal": [
+    0,
+    0
+   ],
+   "minors": [
+    0,
+    0
+   ],
+   "majors": [
+    0,
+    0
+   ],
+   "dqs": [
+    0,
+    0
+   ],
+   "turnovers": [
+    150,
+    154
+   ],
+   "turnoverTypes": [
+    {
+     "secured": 44,
+     "nth_tackle": 41,
+     "interception": 11,
+     "loose_ball": 5,
+     "shot_saved": 46,
+     "boundary": 3
+    },
+    {
+     "nth_tackle": 37,
+     "secured": 80,
+     "shot_saved": 6,
+     "interception": 18,
+     "loose_ball": 7,
+     "boundary": 6
+    }
+   ],
+   "possessions": [
+    162,
+    162
+   ],
+   "pointsBy": [
+    {
+     "carry": 49,
+     "throw_20plus": 8,
+     "own": 2
+    },
+    {
+     "carry": 42
+    }
+   ],
+   "freezePoints": [
+    20,
+    20
+   ],
+   "timeouts": [
+    2,
+    3
+   ],
+   "subs": [
+    56,
+    85
+   ],
+   "injuries": [
+    0,
+    2
+   ],
+   "reviews": [
+    0,
+    0
+   ],
+   "possChanges": 320,
+   "possSeconds": [
+    1123,
+    1277
+   ],
+   "breakdown": [
+    {
+     "carry": 49,
+     "thrown": 8,
+     "half": 0,
+     "award": 0,
+     "own": 2,
+     "points": 59
+    },
+    {
+     "carry": 42,
+     "thrown": 0,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 42
+    }
+   ],
+   "perTeam": [
+    {
+     "shots": 141,
+     "goals": 9,
+     "passAtt": 953,
+     "passComp": 906,
+     "tackles": 211,
+     "saves": 3,
+     "interceptions": 95,
+     "arrowHits": 17,
+     "drops": 78,
+     "onField": 13
+    },
+    {
+     "shots": 32,
+     "goals": 6,
+     "passAtt": 1243,
+     "passComp": 1134,
+     "tackles": 242,
+     "saves": 26,
+     "interceptions": 37,
+     "arrowHits": 20,
+     "drops": 211,
+     "onField": 13
+    }
+   ],
+   "tally": {
+    "tossins": 19,
+    "offsides": 0,
+    "dribbles": 8,
+    "handoffs": 162,
+    "blocks": 1025,
+    "sheds": 512,
+    "evades": 162,
+    "draws": 243,
+    "aborts": 70,
+    "freezes": 37,
+    "carryGoals": 13,
+    "thrownGoals": 2,
+    "ownGoals": 1
+   },
+   "periodEnds": [
+    "End of P1 14-21",
+    "End of P2 21-28",
+    "End of P3 53-42",
+    "End of P4 59-42"
+   ]
+  },
+  {
+   "home": "Kasuf Bloodravens",
+   "away": "Yukïma Cowhands",
+   "seed": 1013,
+   "scoring": "banded",
+   "phase": "final",
+   "period": 4,
+   "ticks": 228071,
+   "gameSeconds": 3801.2,
+   "score": [
+    136,
+    78
+   ],
+   "winner": "Kasuf Bloodravens",
+   "hash": "ab31c1fa",
+   "eventHash": "b453ec01",
+   "events": 7784,
+   "pointsPlay": [
+    133,
+    77
+   ],
+   "pointsAward": [
+    3,
+    1
+   ],
+   "arrowsLegal": [
+    36,
+    47
    ],
    "arrowsIllegal": [
     1,
+    1
+   ],
+   "minors": [
+    1,
+    2
+   ],
+   "majors": [
+    0,
     0
+   ],
+   "dqs": [
+    0,
+    0
+   ],
+   "turnovers": [
+    138,
+    145
+   ],
+   "turnoverTypes": [
+    {
+     "loose_ball": 6,
+     "nth_tackle": 39,
+     "secured": 53,
+     "interception": 19,
+     "shot_saved": 16,
+     "boundary": 5
+    },
+    {
+     "interception": 23,
+     "secured": 53,
+     "shot_saved": 28,
+     "nth_tackle": 29,
+     "loose_ball": 11,
+     "boundary": 1
+    }
+   ],
+   "possessions": [
+    158,
+    159
+   ],
+   "pointsBy": [
+    {
+     "carry": 133,
+     "award": 3
+    },
+    {
+     "carry": 77,
+     "half": 1
+    }
+   ],
+   "freezePoints": [
+    20,
+    19
+   ],
+   "timeouts": [
+    3,
+    4
+   ],
+   "subs": [
+    88,
+    88
+   ],
+   "injuries": [
+    0,
+    0
+   ],
+   "reviews": [
+    0,
+    0
+   ],
+   "possChanges": 313,
+   "possSeconds": [
+    1239,
+    1161
+   ],
+   "breakdown": [
+    {
+     "carry": 133,
+     "thrown": 0,
+     "half": 0,
+     "award": 3,
+     "own": 0,
+     "points": 136
+    },
+    {
+     "carry": 77,
+     "thrown": 0,
+     "half": 1,
+     "award": 0,
+     "own": 0,
+     "points": 78
+    }
+   ],
+   "perTeam": [
+    {
+     "shots": 89,
+     "goals": 19,
+     "passAtt": 1156,
+     "passComp": 1081,
+     "tackles": 212,
+     "saves": 10,
+     "interceptions": 62,
+     "arrowHits": 18,
+     "drops": 95,
+     "onField": 13
+    },
+    {
+     "shots": 77,
+     "goals": 11,
+     "passAtt": 1079,
+     "passComp": 1013,
+     "tackles": 243,
+     "saves": 9,
+     "interceptions": 59,
+     "arrowHits": 16,
+     "drops": 119,
+     "onField": 13
+    }
+   ],
+   "tally": {
+    "tossins": 11,
+    "offsides": 0,
+    "dribbles": 8,
+    "handoffs": 218,
+    "blocks": 1217,
+    "sheds": 605,
+    "evades": 165,
+    "draws": 198,
+    "aborts": 59,
+    "freezes": 34,
+    "carryGoals": 30,
+    "thrownGoals": 0,
+    "ownGoals": 0
+   },
+   "periodEnds": [
+    "End of P1 42-22",
+    "End of P2 49-43",
+    "End of P3 84-71",
+    "End of P4 136-78"
+   ]
+  },
+  {
+   "home": "Priya Arpaqu",
+   "away": "Dōmyu Dominators",
+   "seed": 1014,
+   "scoring": "banded",
+   "phase": "final",
+   "period": 4,
+   "ticks": 220850,
+   "gameSeconds": 3680.8,
+   "score": [
+    35,
+    30
+   ],
+   "winner": "Priya Arpaqu",
+   "hash": "b2f5d7df",
+   "eventHash": "be7bb081",
+   "events": 7416,
+   "pointsPlay": [
+    35,
+    28
+   ],
+   "pointsAward": [
+    0,
+    2
+   ],
+   "arrowsLegal": [
+    58,
+    52
+   ],
+   "arrowsIllegal": [
+    4,
+    0
+   ],
+   "minors": [
+    4,
+    0
+   ],
+   "majors": [
+    0,
+    0
+   ],
+   "dqs": [
+    0,
+    0
+   ],
+   "turnovers": [
+    153,
+    154
+   ],
+   "turnoverTypes": [
+    {
+     "shot_saved": 24,
+     "interception": 28,
+     "nth_tackle": 32,
+     "secured": 53,
+     "loose_ball": 8,
+     "boundary": 7,
+     "zone_residence": 1
+    },
+    {
+     "secured": 66,
+     "boundary": 10,
+     "nth_tackle": 34,
+     "shot_saved": 22,
+     "loose_ball": 4,
+     "interception": 17,
+     "zone_residence": 1
+    }
+   ],
+   "possessions": [
+    160,
+    160
+   ],
+   "pointsBy": [
+    {
+     "carry": 35
+    },
+    {
+     "carry": 28,
+     "half": 2
+    }
+   ],
+   "freezePoints": [
+    20,
+    20
+   ],
+   "timeouts": [
+    3,
+    1
+   ],
+   "subs": [
+    89,
+    86
+   ],
+   "injuries": [
+    1,
+    2
+   ],
+   "reviews": [
+    0,
+    0
+   ],
+   "possChanges": 316,
+   "possSeconds": [
+    1175,
+    1225
+   ],
+   "breakdown": [
+    {
+     "carry": 35,
+     "thrown": 0,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 35
+    },
+    {
+     "carry": 28,
+     "thrown": 0,
+     "half": 2,
+     "award": 0,
+     "own": 0,
+     "points": 30
+    }
+   ],
+   "perTeam": [
+    {
+     "shots": 74,
+     "goals": 5,
+     "passAtt": 1063,
+     "passComp": 980,
+     "tackles": 214,
+     "saves": 18,
+     "interceptions": 72,
+     "arrowHits": 20,
+     "drops": 113,
+     "onField": 13
+    },
+    {
+     "shots": 74,
+     "goals": 4,
+     "passAtt": 1181,
+     "passComp": 1087,
+     "tackles": 204,
+     "saves": 24,
+     "interceptions": 67,
+     "arrowHits": 18,
+     "drops": 143,
+     "onField": 13
+    }
+   ],
+   "tally": {
+    "tossins": 26,
+    "offsides": 0,
+    "dribbles": 0,
+    "handoffs": 204,
+    "blocks": 1050,
+    "sheds": 515,
+    "evades": 166,
+    "draws": 228,
+    "aborts": 61,
+    "freezes": 38,
+    "carryGoals": 9,
+    "thrownGoals": 0,
+    "ownGoals": 0
+   },
+   "periodEnds": [
+    "End of P1 7-8",
+    "End of P2 14-9",
+    "End of P3 14-9",
+    "End of P4 35-30"
+   ]
+  },
+  {
+   "home": "Ala Marauders",
+   "away": "Kalundu Shockwave",
+   "seed": 1015,
+   "scoring": "banded",
+   "phase": "final",
+   "period": 4,
+   "ticks": 229515,
+   "gameSeconds": 3825.3,
+   "score": [
+    181,
+    133
+   ],
+   "winner": "Ala Marauders",
+   "hash": "a1ffbd23",
+   "eventHash": "1a2e2d78",
+   "events": 7336,
+   "pointsPlay": [
+    181,
+    133
+   ],
+   "pointsAward": [
+    0,
+    0
+   ],
+   "arrowsLegal": [
+    53,
+    60
+   ],
+   "arrowsIllegal": [
+    0,
+    0
+   ],
+   "minors": [
+    0,
+    0
+   ],
+   "majors": [
+    0,
+    0
+   ],
+   "dqs": [
+    0,
+    0
+   ],
+   "turnovers": [
+    125,
+    134
+   ],
+   "turnoverTypes": [
+    {
+     "interception": 13,
+     "secured": 48,
+     "nth_tackle": 28,
+     "zone_residence": 1,
+     "boundary": 4,
+     "shot_saved": 29,
+     "loose_ball": 2
+    },
+    {
+     "nth_tackle": 46,
+     "secured": 48,
+     "shot_saved": 12,
+     "interception": 21,
+     "loose_ball": 5,
+     "boundary": 2
+    }
+   ],
+   "possessions": [
+    155,
+    154
+   ],
+   "pointsBy": [
+    {
+     "carry": 175,
+     "throw_20plus": 4,
+     "own": 2
+    },
+    {
+     "carry": 133
+    }
+   ],
+   "freezePoints": [
+    20,
+    20
+   ],
+   "timeouts": [
+    4,
+    4
+   ],
+   "subs": [
+    87,
+    84
+   ],
+   "injuries": [
+    0,
+    0
+   ],
+   "reviews": [
+    0,
+    0
+   ],
+   "possChanges": 305,
+   "possSeconds": [
+    1153,
+    1247
+   ],
+   "breakdown": [
+    {
+     "carry": 175,
+     "thrown": 4,
+     "half": 0,
+     "award": 0,
+     "own": 2,
+     "points": 181
+    },
+    {
+     "carry": 133,
+     "thrown": 0,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 133
+    }
+   ],
+   "perTeam": [
+    {
+     "shots": 109,
+     "goals": 26,
+     "passAtt": 982,
+     "passComp": 902,
+     "tackles": 237,
+     "saves": 4,
+     "interceptions": 70,
+     "arrowHits": 20,
+     "drops": 47,
+     "onField": 13
+    },
+    {
+     "shots": 20,
+     "goals": 19,
+     "passAtt": 1189,
+     "passComp": 1082,
+     "tackles": 201,
+     "saves": 15,
+     "interceptions": 44,
+     "arrowHits": 17,
+     "drops": 195,
+     "onField": 13
+    }
+   ],
+   "tally": {
+    "tossins": 11,
+    "offsides": 0,
+    "dribbles": 47,
+    "handoffs": 187,
+    "blocks": 865,
+    "sheds": 446,
+    "evades": 232,
+    "draws": 236,
+    "aborts": 70,
+    "freezes": 37,
+    "carryGoals": 44,
+    "thrownGoals": 1,
+    "ownGoals": 1
+   },
+   "periodEnds": [
+    "End of P1 28-21",
+    "End of P2 88-63",
+    "End of P3 137-112",
+    "End of P4 181-133"
+   ]
+  },
+  {
+   "home": "Güunlekia Serpents",
+   "away": "Nuk’yl Chiefs",
+   "seed": 1016,
+   "scoring": "banded",
+   "phase": "final",
+   "period": 4,
+   "ticks": 230542,
+   "gameSeconds": 3842.4,
+   "score": [
+    171,
+    32
+   ],
+   "winner": "Güunlekia Serpents",
+   "hash": "03b19405",
+   "eventHash": "9163c345",
+   "events": 7387,
+   "pointsPlay": [
+    171,
+    32
+   ],
+   "pointsAward": [
+    0,
+    0
+   ],
+   "arrowsLegal": [
+    38,
+    43
+   ],
+   "arrowsIllegal": [
+    1,
+    1
    ],
    "minors": [
     1,
@@ -2528,87 +2865,645 @@
     0
    ],
    "turnovers": [
-    51,
-    106
+    138,
+    158
+   ],
+   "turnoverTypes": [
+    {
+     "nth_tackle": 39,
+     "secured": 62,
+     "interception": 12,
+     "shot_saved": 10,
+     "boundary": 7,
+     "loose_ball": 6,
+     "zone_residence": 2
+    },
+    {
+     "nth_tackle": 42,
+     "secured": 59,
+     "shot_saved": 19,
+     "interception": 24,
+     "loose_ball": 11,
+     "boundary": 3
+    }
+   ],
+   "possessions": [
+    165,
+    165
+   ],
+   "pointsBy": [
+    {
+     "carry": 168,
+     "throw_10to20": 3
+    },
+    {
+     "carry": 28,
+     "throw_20plus": 4
+    }
+   ],
+   "freezePoints": [
+    20,
+    20
    ],
    "timeouts": [
-    1,
+    0,
     3
    ],
    "subs": [
-    3,
-    1
+    89,
+    83
    ],
    "injuries": [
-    3,
+    1,
     1
    ],
    "reviews": [
     0,
     0
    ],
-   "possChanges": 539,
+   "possChanges": 326,
    "possSeconds": [
-    1337,
-    1058
+    1216,
+    1184
    ],
    "breakdown": [
     {
-     "carry": 2,
-     "thrown": 38,
+     "carry": 168,
+     "thrown": 3,
      "half": 0,
      "award": 0,
      "own": 0,
-     "points": 40
+     "points": 171
     },
     {
-     "carry": 0,
-     "thrown": 8,
+     "carry": 28,
+     "thrown": 4,
      "half": 0,
      "award": 0,
      "own": 0,
-     "points": 8
+     "points": 32
     }
    ],
    "perTeam": [
     {
-     "shots": 55,
-     "goals": 20,
-     "passAtt": 900,
-     "passComp": 736,
-     "tackles": 278,
-     "saves": 18,
-     "interceptions": 92,
-     "arrowHits": 66,
-     "drops": 165,
-     "onField": 12
+     "shots": 92,
+     "goals": 25,
+     "passAtt": 1115,
+     "passComp": 1052,
+     "tackles": 233,
+     "saves": 8,
+     "interceptions": 79,
+     "arrowHits": 20,
+     "drops": 62,
+     "onField": 13
     },
     {
-     "shots": 30,
-     "goals": 4,
-     "passAtt": 765,
-     "passComp": 644,
-     "tackles": 163,
-     "saves": 27,
-     "interceptions": 108,
-     "arrowHits": 82,
-     "drops": 174,
-     "onField": 12
+     "shots": 64,
+     "goals": 5,
+     "passAtt": 1148,
+     "passComp": 1056,
+     "tackles": 223,
+     "saves": 14,
+     "interceptions": 55,
+     "arrowHits": 18,
+     "drops": 146,
+     "onField": 13
     }
    ],
    "tally": {
-    "tossins": 103,
-    "missedSnaps": 0,
-    "huntRepeats": 0,
-    "dribbles": 0,
-    "carryGoals": 1,
+    "tossins": 18,
+    "offsides": 0,
+    "dribbles": 5,
+    "handoffs": 186,
+    "blocks": 918,
+    "sheds": 460,
+    "evades": 197,
+    "draws": 201,
+    "aborts": 61,
+    "freezes": 38,
+    "carryGoals": 28,
+    "thrownGoals": 2,
     "ownGoals": 0
    },
    "periodEnds": [
-    "End of P1 6-4",
-    "End of P2 20-4",
-    "End of P3 28-6",
-    "End of P4 40-8"
+    "End of P1 42-0",
+    "End of P2 84-0",
+    "End of P3 129-7",
+    "End of P4 171-32"
+   ]
+  },
+  {
+   "home": "Lykessia Wolverines",
+   "away": "Ala Apex",
+   "seed": 1017,
+   "scoring": "banded",
+   "phase": "final",
+   "period": 4,
+   "ticks": 228745,
+   "gameSeconds": 3812.4,
+   "score": [
+    14,
+    196
+   ],
+   "winner": "Ala Apex",
+   "hash": "2ddbfcf4",
+   "eventHash": "675719fd",
+   "events": 7004,
+   "pointsPlay": [
+    14,
+    196
+   ],
+   "pointsAward": [
+    0,
+    0
+   ],
+   "arrowsLegal": [
+    41,
+    55
+   ],
+   "arrowsIllegal": [
+    1,
+    1
+   ],
+   "minors": [
+    1,
+    1
+   ],
+   "majors": [
+    0,
+    0
+   ],
+   "dqs": [
+    0,
+    0
+   ],
+   "turnovers": [
+    164,
+    137
+   ],
+   "turnoverTypes": [
+    {
+     "nth_tackle": 40,
+     "interception": 30,
+     "secured": 66,
+     "shot_saved": 15,
+     "boundary": 4,
+     "loose_ball": 9
+    },
+    {
+     "shot_saved": 54,
+     "secured": 36,
+     "nth_tackle": 32,
+     "interception": 7,
+     "loose_ball": 2,
+     "boundary": 6
+    }
+   ],
+   "possessions": [
+    167,
+    168
+   ],
+   "pointsBy": [
+    {
+     "carry": 14
+    },
+    {
+     "carry": 196
+    }
+   ],
+   "freezePoints": [
+    20,
+    19
+   ],
+   "timeouts": [
+    3,
+    0
+   ],
+   "subs": [
+    83,
+    90
+   ],
+   "injuries": [
+    1,
+    2
+   ],
+   "reviews": [
+    0,
+    0
+   ],
+   "possChanges": 331,
+   "possSeconds": [
+    1300,
+    1100
+   ],
+   "breakdown": [
+    {
+     "carry": 14,
+     "thrown": 0,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 14
+    },
+    {
+     "carry": 196,
+     "thrown": 0,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 196
+    }
+   ],
+   "perTeam": [
+    {
+     "shots": 29,
+     "goals": 2,
+     "passAtt": 1272,
+     "passComp": 1164,
+     "tackles": 216,
+     "saves": 44,
+     "interceptions": 32,
+     "arrowHits": 18,
+     "drops": 215,
+     "onField": 13
+    },
+    {
+     "shots": 108,
+     "goals": 28,
+     "passAtt": 963,
+     "passComp": 921,
+     "tackles": 226,
+     "saves": 5,
+     "interceptions": 93,
+     "arrowHits": 19,
+     "drops": 59,
+     "onField": 13
+    }
+   ],
+   "tally": {
+    "tossins": 21,
+    "offsides": 0,
+    "dribbles": 0,
+    "handoffs": 212,
+    "blocks": 648,
+    "sheds": 332,
+    "evades": 196,
+    "draws": 188,
+    "aborts": 53,
+    "freezes": 37,
+    "carryGoals": 30,
+    "thrownGoals": 0,
+    "ownGoals": 0
+   },
+   "periodEnds": [
+    "End of P1 0-70",
+    "End of P2 0-119",
+    "End of P3 0-154",
+    "End of P4 14-196"
+   ]
+  },
+  {
+   "home": "Wibatu Rangers",
+   "away": "Garvian Guardians",
+   "seed": 1018,
+   "scoring": "banded",
+   "phase": "final",
+   "period": 4,
+   "ticks": 223890,
+   "gameSeconds": 3731.5,
+   "score": [
+    64,
+    88
+   ],
+   "winner": "Garvian Guardians",
+   "hash": "d452bfd7",
+   "eventHash": "682c6a99",
+   "events": 7134,
+   "pointsPlay": [
+    63,
+    88
+   ],
+   "pointsAward": [
+    1,
+    0
+   ],
+   "arrowsLegal": [
+    36,
+    43
+   ],
+   "arrowsIllegal": [
+    0,
+    0
+   ],
+   "minors": [
+    1,
+    2
+   ],
+   "majors": [
+    0,
+    0
+   ],
+   "dqs": [
+    0,
+    0
+   ],
+   "turnovers": [
+    157,
+    154
+   ],
+   "turnoverTypes": [
+    {
+     "secured": 53,
+     "boundary": 6,
+     "interception": 24,
+     "shot_saved": 30,
+     "possession_expiry": 1,
+     "nth_tackle": 35,
+     "loose_ball": 7,
+     "zone_residence": 1
+    },
+    {
+     "secured": 78,
+     "boundary": 5,
+     "nth_tackle": 32,
+     "loose_ball": 4,
+     "shot_saved": 13,
+     "interception": 22
+    }
+   ],
+   "possessions": [
+    169,
+    168
+   ],
+   "pointsBy": [
+    {
+     "carry": 63,
+     "half": 1
+    },
+    {
+     "carry": 84,
+     "throw_20plus": 4
+    }
+   ],
+   "freezePoints": [
+    20,
+    20
+   ],
+   "timeouts": [
+    4,
+    2
+   ],
+   "subs": [
+    89,
+    88
+   ],
+   "injuries": [
+    1,
+    0
+   ],
+   "reviews": [
+    0,
+    0
+   ],
+   "possChanges": 333,
+   "possSeconds": [
+    1118,
+    1282
+   ],
+   "breakdown": [
+    {
+     "carry": 63,
+     "thrown": 0,
+     "half": 1,
+     "award": 0,
+     "own": 0,
+     "points": 64
+    },
+    {
+     "carry": 84,
+     "thrown": 4,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 88
+    }
+   ],
+   "perTeam": [
+    {
+     "shots": 84,
+     "goals": 9,
+     "passAtt": 1049,
+     "passComp": 959,
+     "tackles": 212,
+     "saves": 14,
+     "interceptions": 94,
+     "arrowHits": 19,
+     "drops": 117,
+     "onField": 13
+    },
+    {
+     "shots": 55,
+     "goals": 13,
+     "passAtt": 1187,
+     "passComp": 1077,
+     "tackles": 222,
+     "saves": 21,
+     "interceptions": 66,
+     "arrowHits": 19,
+     "drops": 194,
+     "onField": 13
+    }
+   ],
+   "tally": {
+    "tossins": 17,
+    "offsides": 0,
+    "dribbles": 19,
+    "handoffs": 171,
+    "blocks": 790,
+    "sheds": 444,
+    "evades": 193,
+    "draws": 167,
+    "aborts": 50,
+    "freezes": 38,
+    "carryGoals": 21,
+    "thrownGoals": 1,
+    "ownGoals": 0
+   },
+   "periodEnds": [
+    "End of P1 28-28",
+    "End of P2 43-53",
+    "End of P3 50-67",
+    "End of P4 64-88"
+   ]
+  },
+  {
+   "home": "Bibi Nupi Barbarians",
+   "away": "Khemara Sunscourge",
+   "seed": 1019,
+   "scoring": "banded",
+   "phase": "final",
+   "period": 4,
+   "ticks": 225759,
+   "gameSeconds": 3762.7,
+   "score": [
+    147,
+    105
+   ],
+   "winner": "Bibi Nupi Barbarians",
+   "hash": "7c68892f",
+   "eventHash": "41147d62",
+   "events": 7062,
+   "pointsPlay": [
+    147,
+    105
+   ],
+   "pointsAward": [
+    0,
+    0
+   ],
+   "arrowsLegal": [
+    75,
+    53
+   ],
+   "arrowsIllegal": [
+    4,
+    0
+   ],
+   "minors": [
+    5,
+    0
+   ],
+   "majors": [
+    0,
+    0
+   ],
+   "dqs": [
+    0,
+    0
+   ],
+   "turnovers": [
+    156,
+    162
+   ],
+   "turnoverTypes": [
+    {
+     "loose_ball": 7,
+     "nth_tackle": 30,
+     "shot_saved": 24,
+     "secured": 62,
+     "interception": 26,
+     "boundary": 7
+    },
+    {
+     "secured": 73,
+     "interception": 30,
+     "boundary": 6,
+     "shot_saved": 17,
+     "nth_tackle": 26,
+     "loose_ball": 10
+    }
+   ],
+   "possessions": [
+    179,
+    179
+   ],
+   "pointsBy": [
+    {
+     "carry": 147
+    },
+    {
+     "carry": 105
+    }
+   ],
+   "freezePoints": [
+    20,
+    20
+   ],
+   "timeouts": [
+    3,
+    4
+   ],
+   "subs": [
+    56,
+    88
+   ],
+   "injuries": [
+    0,
+    0
+   ],
+   "reviews": [
+    0,
+    0
+   ],
+   "possChanges": 354,
+   "possSeconds": [
+    1178,
+    1222
+   ],
+   "breakdown": [
+    {
+     "carry": 147,
+     "thrown": 0,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 147
+    },
+    {
+     "carry": 105,
+     "thrown": 0,
+     "half": 0,
+     "award": 0,
+     "own": 0,
+     "points": 105
+    }
+   ],
+   "perTeam": [
+    {
+     "shots": 63,
+     "goals": 21,
+     "passAtt": 1116,
+     "passComp": 1027,
+     "tackles": 205,
+     "saves": 12,
+     "interceptions": 98,
+     "arrowHits": 19,
+     "drops": 157,
+     "onField": 13
+    },
+    {
+     "shots": 63,
+     "goals": 15,
+     "passAtt": 1158,
+     "passComp": 1041,
+     "tackles": 215,
+     "saves": 18,
+     "interceptions": 75,
+     "arrowHits": 17,
+     "drops": 160,
+     "onField": 13
+    }
+   ],
+   "tally": {
+    "tossins": 19,
+    "offsides": 0,
+    "dribbles": 8,
+    "handoffs": 204,
+    "blocks": 606,
+    "sheds": 284,
+    "evades": 212,
+    "draws": 283,
+    "aborts": 98,
+    "freezes": 36,
+    "carryGoals": 36,
+    "thrownGoals": 0,
+    "ownGoals": 0
+   },
+   "periodEnds": [
+    "End of P1 7-42",
+    "End of P2 63-56",
+    "End of P3 98-91",
+    "End of P4 147-105"
    ]
   }
  ]

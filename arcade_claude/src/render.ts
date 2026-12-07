@@ -231,15 +231,16 @@ export class Renderer {
     if (e.phase === 'live') for (const ti of [0, 1]) {
       if (e.poss === ti) continue;
       const ar = e.ath.find((a) => a.team === ti && a.role === 'archer' && e.active(a)); if (!ar || e.teams[ti].arrowsLeft <= 0) continue;
-      let tg: Athlete | undefined, best = 1e9;
-      for (const o of e.ath) {
-        if (o.team === ti || !e.active(o) || o.role === 'archer' || o.frozenT > 0 || o.immuneT > 0 || e.u(ti, o.x) >= 50) continue;
+      // a bow being drawn is visible to everyone: the cone shows the drawn target; otherwise the nearest legal target
+      let tg: Athlete | undefined = ar.draw ? e.ath[ar.draw.target] : undefined, best = 1e9;
+      if (!tg) for (const o of e.ath) {
+        if (!e.arrowLegal(ar, o)) continue;
         const d = o.idx === b.holder ? -1 : Math.hypot(o.x - b.x, o.y - b.y); if (d < best) { best = d; tg = o; }
       }
       if (!tg) continue;
       const [x0, y0] = this.P(ar.x, ar.y, C.PLATFORM_H + 1.4), tx = ax(tg), ty = ay(tg), dx = tx - ar.x, dy = ty - ar.y, dn = Math.hypot(dx, dy) || 1, nx = -dy / dn * 1.6, ny = dx / dn * 1.6;
       const [x1, y1] = this.P(tx + nx, ty + ny), [x2, y2] = this.P(tx - nx, ty - ny);
-      ctx.fillStyle = rgba(cols[ti].primary === '#000000' ? cols[ti].accent : cols[ti].primary, e.teams[ti].human ? 0.2 : 0.11);
+      ctx.fillStyle = rgba(cols[ti].primary === '#000000' ? cols[ti].accent : cols[ti].primary, ar.draw ? 0.34 : e.teams[ti].human ? 0.2 : 0.11);
       ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = rgba(HI[ti], 0.55); ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); this.gEllipse(tx, ty, 1.7); ctx.stroke(); ctx.setLineDash([]);
     }

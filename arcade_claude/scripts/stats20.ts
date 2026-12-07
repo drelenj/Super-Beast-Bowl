@@ -1,4 +1,4 @@
-// npm run stats: 20 seeded AI-vs-AI matches (canon 4 x 600 s, flat scoring, Pro difficulty) -> docs/STATS_20.md + docs/stats_20.json
+// npm run stats: 20 seeded AI-vs-AI matches (canon 4 x 600 s, banded scoring, Pro difficulty) -> docs/STATS_20.md + docs/stats_20.json
 // Arcade results only: NOT simulator evidence.
 import { writeFileSync } from 'node:fs';
 import { TEAMS, runHeadless, defaultSettings } from '../src/engine/match';
@@ -9,23 +9,40 @@ for (let i = 0; i < N; i++) {
   const home = TEAMS[(i * 7) % 26].franchise, away = TEAMS[(i * 7 + 11) % 26].franchise;
   rows.push(summarize(runHeadless(home, away, defaultSettings(1000 + i))));
 }
+type Row = (typeof rows)[0];
 const s2 = (v: [number, number]) => v[0] + v[1];
-const tot = (f: (r: (typeof rows)[0]) => number) => rows.reduce((n, r) => n + f(r), 0);
-const play = tot((r) => s2(r.pointsPlay)), awd = tot((r) => s2(r.pointsAward)), legal = tot((r) => s2(r.arrowsLegal)), illegal = tot((r) => s2(r.arrowsIllegal));
-const pt = (r: (typeof rows)[0], k: 'shots' | 'goals' | 'passAtt' | 'passComp' | 'tackles' | 'saves' | 'interceptions' | 'arrowHits') => r.perTeam[0][k] + r.perTeam[1][k];
+const tot = (f: (r: Row) => number) => rows.reduce((n, r) => n + f(r), 0);
+const per = (f: (r: Row) => number, d = 1) => +(tot(f) / N).toFixed(d);
+const merge = (pick: (r: Row) => [Record<string, number>, Record<string, number>]) => {
+  const o: Record<string, number> = {};
+  for (const r of rows) for (const t of pick(r)) for (const [k, v] of Object.entries(t)) o[k] = (o[k] ?? 0) + v;
+  return Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, +(v / N).toFixed(2)]));
+};
+const pt = (r: Row, k: 'shots' | 'goals' | 'passAtt' | 'passComp' | 'tackles' | 'saves' | 'interceptions' | 'arrowHits') => r.perTeam[0][k] + r.perTeam[1][k];
+const points = tot((r) => r.score[0] + r.score[1]);
 const agg = {
   matches: N, completed: rows.filter((r) => r.phase === 'final').length, overtime: rows.filter((r) => r.period >= 5).length,
-  pointsPerMatch: +((play + awd) / N).toFixed(1), pointsFromPlayPct: +(100 * play / Math.max(1, play + awd)).toFixed(1), pointsFromAwardsPct: +(100 * awd / Math.max(1, play + awd)).toFixed(1),
-  arrowsLegal: legal, arrowsIllegal: illegal, illegalArrowPct: +(100 * illegal / Math.max(1, legal + illegal)).toFixed(2),
-  perMatch: { goals: +(tot((r) => pt(r, 'goals')) / N).toFixed(1), shots: +(tot((r) => pt(r, 'shots')) / N).toFixed(1), passCompPct: +(100 * tot((r) => pt(r, 'passComp')) / tot((r) => pt(r, 'passAtt'))).toFixed(1),
-    tackles: +(tot((r) => pt(r, 'tackles')) / N).toFixed(1), saves: +(tot((r) => pt(r, 'saves')) / N).toFixed(1), interceptions: +(tot((r) => pt(r, 'interceptions')) / N).toFixed(1), freezes: +(tot((r) => pt(r, 'arrowHits')) / N).toFixed(1),
-    minors: +(tot((r) => s2(r.minors)) / N).toFixed(1), majors: +(tot((r) => s2(r.majors)) / N).toFixed(2), dqs: +(tot((r) => s2(r.dqs)) / N).toFixed(2), turnovers: +(tot((r) => s2(r.turnovers)) / N).toFixed(1),
-    timeouts: +(tot((r) => s2(r.timeouts)) / N).toFixed(1), subs: +(tot((r) => s2(r.subs)) / N).toFixed(1), injuries: +(tot((r) => s2(r.injuries)) / N).toFixed(2), reviews: +(tot((r) => s2(r.reviews)) / N).toFixed(2),
-    tossIns: +(tot((r) => r.tally.tossins) / N).toFixed(1), carryGoals: +(tot((r) => r.tally.carryGoals) / N).toFixed(2), ownGoals: +(tot((r) => r.tally.ownGoals) / N).toFixed(2) },
+  pointsPerTeamPerMatch: +(points / (2 * N)).toFixed(1), pointsPerMatch: +(points / N).toFixed(1),
+  possessionsPerTeamPerMatch: +(tot((r) => s2(r.possessions)) / (2 * N)).toFixed(1),
+  pointsPerPossession: +(points / Math.max(1, tot((r) => s2(r.possessions)))).toFixed(3),
+  scoringSplitPointsPerMatch: merge((r) => r.pointsBy),
+  turnoversPerMatchByType: merge((r) => r.turnoverTypes),
+  perMatch: { carryGoals: per((r) => r.tally.carryGoals, 2), thrownGoals: per((r) => r.tally.thrownGoals, 2), ownGoals: per((r) => r.tally.ownGoals, 2),
+    shots: per((r) => pt(r, 'shots')), passCompPct: +(100 * tot((r) => pt(r, 'passComp')) / Math.max(1, tot((r) => pt(r, 'passAtt')))).toFixed(1),
+    tackles: per((r) => pt(r, 'tackles')), saves: per((r) => pt(r, 'saves')), interceptions: per((r) => pt(r, 'interceptions')),
+    arrowsLegal: per((r) => s2(r.arrowsLegal)), arrowsIllegal: per((r) => s2(r.arrowsIllegal), 2), freezes: per((r) => r.tally.freezes), freezePoints: per((r) => s2(r.freezePoints)),
+    draws: per((r) => r.tally.draws), drawAborts: per((r) => r.tally.aborts), offsides: per((r) => r.tally.offsides, 2), tossIns: per((r) => r.tally.tossins),
+    blocks: per((r) => r.tally.blocks), sheds: per((r) => r.tally.sheds), evades: per((r) => r.tally.evades), handoffs: per((r) => r.tally.handoffs),
+    minors: per((r) => s2(r.minors)), majors: per((r) => s2(r.majors), 2), dqs: per((r) => s2(r.dqs), 2), timeouts: per((r) => s2(r.timeouts)), subs: per((r) => s2(r.subs)), injuries: per((r) => s2(r.injuries), 2) },
 };
-let md = `# 20 seeded AI-vs-AI matches (arcade engine)\n\nCanon clock (4 x 600 s), flat scoring, Pro difficulty, seeds 1000-${1000 + N - 1}. Generated by \`npm run stats\`. **Arcade results; not simulator evidence.**\n\n`;
-md += `| Measure | Value |\n|---|---|\n` + Object.entries({ 'Matches completed': `${agg.completed}/${N}`, 'Went to overtime': agg.overtime, 'Points per match (both teams)': agg.pointsPerMatch, 'Points from play': `${agg.pointsFromPlayPct}%`, 'Points from penalty awards': `${agg.pointsFromAwardsPct}%`, 'Arrows legal / illegal': `${legal} / ${illegal} (${agg.illegalArrowPct}% illegal)` }).map(([k, v]) => `| ${k} | ${v} |`).join('\n');
-md += `\n\nPer match (both teams): ` + Object.entries(agg.perMatch).map(([k, v]) => `${k} ${v}`).join(', ') + `.\n\n| Seed | Home | Away | Score | Periods | Pts play | Pts awards | Arrows legal/illegal | Minors | Majors | DQs | Turnovers | Timeouts |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n`;
-for (const r of rows) md += `| ${r.seed} | ${r.home} | ${r.away} | ${r.score[0]}-${r.score[1]} | ${r.period} | ${s2(r.pointsPlay)} | ${s2(r.pointsAward)} | ${s2(r.arrowsLegal)}/${s2(r.arrowsIllegal)} | ${s2(r.minors)} | ${s2(r.majors)} | ${s2(r.dqs)} | ${s2(r.turnovers)} | ${s2(r.timeouts)} |\n`;
+const kv = (o: Record<string, number>) => Object.entries(o).map(([k, v]) => `${k} ${v}`).join(', ');
+let md = `# ${N} seeded AI-vs-AI matches (arcade engine, ARCADE-3)\n\nCanon clock (4 x 600 s), banded scoring, Pro difficulty, seeds 1000-${1000 + N - 1}. Generated by \`npm run stats\`. **Arcade results; not simulator evidence.**\n\n`;
+md += `| Measure | Value |\n|---|---|\n` + Object.entries({
+  'Matches completed': `${agg.completed}/${N}`, 'Went to overtime': agg.overtime, 'Points per team per match': agg.pointsPerTeamPerMatch, 'Points per match (both teams)': agg.pointsPerMatch,
+  'Possessions per team per match': agg.possessionsPerTeamPerMatch, 'Points per possession': agg.pointsPerPossession,
+  'Scoring split (points per match)': kv(agg.scoringSplitPointsPerMatch), 'Turnovers per match, by type': kv(agg.turnoversPerMatchByType),
+}).map(([k, v]) => `| ${k} | ${v} |`).join('\n');
+md += `\n\nPer match (both teams): ${kv(agg.perMatch)}.\n\n| Seed | Home | Away | Score | Periods | Possessions | Points by method (home / away) | Turnovers |\n|---|---|---|---|---|---|---|---|\n`;
+for (const r of rows) md += `| ${r.seed} | ${r.home} | ${r.away} | ${r.score[0]}-${r.score[1]} | ${r.period} | ${r.possessions[0]} / ${r.possessions[1]} | ${kv(r.pointsBy[0])} / ${kv(r.pointsBy[1])} | ${s2(r.turnovers)} |\n`;
 writeFileSync('docs/STATS_20.md', md); writeFileSync('docs/stats_20.json', JSON.stringify({ agg, rows }, null, 1));
-console.log(JSON.stringify(agg));
+console.log(JSON.stringify(agg, null, 1));

@@ -1,0 +1,279 @@
+{
+ "results": [
+  {
+   "name": "launch: main menu visible",
+   "ok": true,
+   "info": {}
+  },
+  {
+   "name": "team select: 26 franchises with colour crests (no logo image files)",
+   "ok": true,
+   "info": {
+    "tilesWithCrest": 26,
+    "logoFiles": 0
+   }
+  },
+  {
+   "name": "match starts (Human vs AI)",
+   "ok": true,
+   "info": {
+    "phase": "snap",
+    "teams": [
+     "Ala Marauders",
+     "Xenar Ignite"
+    ],
+    "n": 26,
+    "human": [
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "name": "human athlete moves (S) and sprints (Shift+W)",
+   "ok": true,
+   "info": {
+    "pos0": {
+     "i": 5,
+     "x": -17.644500217567685,
+     "y": 0.10440491434485283
+    },
+    "jog": {
+     "x": -17.249782485014386,
+     "y": 2.347081961224764,
+     "v": 6.140143957132181
+    },
+    "spr": {
+     "v": 7.455356802555581,
+     "top": 32.18688,
+     "sprint": true,
+     "jogMax": 0
+    },
+    "sprintIntent": true
+   }
+  },
+  {
+   "name": "human pass (Space) -> catch / possession transfer",
+   "ok": true,
+   "info": {
+    "passAtt": 1,
+    "passComp": 1,
+    "tackles": 1,
+    "possChanges": 1
+   }
+  },
+  {
+   "name": "human tackle (J key; opponent carrier forced by a test hook, athlete placed beside them) grounds a carrier",
+   "ok": true,
+   "info": {
+    "passAtt": 1,
+    "passComp": 1,
+    "tackles": 1,
+    "possChanges": 1
+   }
+  },
+  {
+   "name": "four periods + final result screen (HvA, accelerated clock setting)",
+   "ok": true,
+   "info": {
+    "phase": "final",
+    "period": 4,
+    "score": [
+     0,
+     4
+    ],
+    "periodEnds": 4,
+    "finalVisible": true,
+    "scoreEv": 4,
+    "keeperSaves": [
+     2,
+     0
+    ],
+    "arrows": [
+     26,
+     2
+    ]
+   }
+  },
+  {
+   "name": "scoreboard equals sum of scoring events",
+   "ok": true,
+   "info": {
+    "phase": "final",
+    "period": 4,
+    "score": [
+     0,
+     4
+    ],
+    "periodEnds": 4,
+    "finalVisible": true,
+    "scoreEv": 4,
+    "keeperSaves": [
+     2,
+     0
+    ],
+    "arrows": [
+     26,
+     2
+    ]
+   }
+  },
+  {
+   "name": "rematch: same teams and seed, fresh score",
+   "ok": true,
+   "info": {
+    "phase": "snap",
+    "score": [
+     0,
+     0
+    ],
+    "teams": [
+     "Ala Marauders",
+     "Xenar Ignite"
+    ],
+    "seed": 20261115
+   }
+  },
+  {
+   "name": "pause screen (Esc)",
+   "ok": true,
+   "info": {}
+  },
+  {
+   "name": "controls screen",
+   "ok": true,
+   "info": {}
+  },
+  {
+   "name": "quit to menu",
+   "ok": true,
+   "info": {}
+  },
+  {
+   "name": "AI vs AI full match Ala Marauders vs Xenar Ignite (browser, 64x)",
+   "ok": true,
+   "info": {
+    "phase": "final",
+    "period": 4,
+    "score": [
+     30,
+     53
+    ],
+    "hash": "65be03eb",
+    "checkpoints": [
+     "5651a0c5",
+     "b6c0128f",
+     "860f7f6f"
+    ],
+    "ticks": 225247,
+    "teams": [
+     {
+      "franchise": "Ala Marauders",
+      "athletes": 13,
+      "keeper": "KPR",
+      "archer": "ARC",
+      "shots": 134,
+      "saves": 3,
+      "arrows": 45,
+      "arrowHits": 17,
+      "possTime": 1178
+     },
+     {
+      "franchise": "Xenar Ignite",
+      "athletes": 13,
+      "keeper": "KPR",
+      "archer": "ARC",
+      "shots": 36,
+      "saves": 25,
+      "arrows": 53,
+      "arrowHits": 18,
+      "possTime": 1222
+     }
+    ],
+    "humanInput": [
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "playback speed 1x vs 8x: identical state hash at tick 3600",
+   "ok": true,
+   "info": {
+    "at1x": "5651a0c5",
+    "at8x": "5651a0c5",
+    "at64x": "5651a0c5"
+   }
+  },
+  {
+   "name": "full match 32x vs 64x browser playback: identical final score and state hash",
+   "ok": true,
+   "info": {
+    "f32": {
+     "score": [
+      30,
+      53
+     ],
+     "hash": "65be03eb",
+     "ticks": 225247
+    },
+    "f64": {
+     "score": [
+      30,
+      53
+     ],
+     "hash": "65be03eb",
+     "ticks": 225247
+    }
+   }
+  },
+  {
+   "name": "no fatal console errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "ava": {
+  "phase": "final",
+  "period": 4,
+  "score": [
+   30,
+   53
+  ],
+  "hash": "65be03eb",
+  "checkpoints": [
+   "5651a0c5",
+   "b6c0128f",
+   "860f7f6f"
+  ],
+  "ticks": 225247,
+  "teams": [
+   {
+    "franchise": "Ala Marauders",
+    "athletes": 13,
+    "keeper": "KPR",
+    "archer": "ARC",
+    "shots": 134,
+    "saves": 3,
+    "arrows": 45,
+    "arrowHits": 17,
+    "possTime": 1178
+   },
+   {
+    "franchise": "Xenar Ignite",
+    "athletes": 13,
+    "keeper": "KPR",
+    "archer": "ARC",
+    "shots": 36,
+    "saves": 25,
+    "arrows": 53,
+    "arrowHits": 18,
+    "possTime": 1222
+   }
+  ],
+  "humanInput": [
+   null,
+   null
+  ]
+ }
+}

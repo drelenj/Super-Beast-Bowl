@@ -25,7 +25,7 @@ const shot = (p, n) => p.screenshot({ path: `${SHOTS}/${n}.png` });
     await p.goto(BASE); await p.waitForTimeout(900);
     const menu = await E(() => ({ on: document.getElementById('scrMenu').classList.contains('on'), title: document.querySelector('#scrMenu h1').textContent, note: document.querySelector('#scrMenu .note').textContent }));
     log('menu visible with SUPER BEAST BOWL title', menu.on && /SUPER BEAST BOWL/.test(menu.title), { title: menu.title });
-    log('menu disclaimer: separate arcade implementation, not simulator evidence', /not simulator evidence/i.test(menu.note) && /ARCADE-DERIVED, NOT CANON/.test(menu.note));
+    log('menu disclaimer: separate arcade implementation, not simulator evidence', /not simulator evidence/i.test(menu.note) && /canon ratings-0.4/.test(menu.note) && !/ARCADE-DERIVED/.test(menu.note));
     log('mute button toggles', await E(() => { const m = document.getElementById('mMute'); m.click(); const a = m.classList.contains('off'); m.click(); return a && !m.classList.contains('off'); }));
     await shot(p, 'smoke_menu');
 
@@ -34,14 +34,14 @@ const shot = (p, n) => p.screenshot({ path: `${SHOTS}/${n}.png` });
     const ro = await E(() => ({ on: document.getElementById('scrRoster').classList.contains('on'), rows: document.querySelectorAll('#roBody tr.prow').length, teams: document.querySelectorAll('#roTeam option').length }));
     log('roster table opens (26 teams, players listed)', ro.on && ro.rows >= 20 && ro.teams === 26, ro);
     await p.click('#roBody tr.prow');
-    const pl = await E(() => { const t = document.getElementById('plBody').textContent; return { on: document.getElementById('scrPlayer').classList.contains('on'), bars: document.querySelectorAll('#plBody .bar').length, locked: /LOCKED canon physical ratings/.test(t), arcade: /ARCADE-DERIVED, NOT CANON \(tech-/.test(t) }; });
-    log('player details: 9 locked physical + 19 arcade-derived tech ratings, labelled', pl.on && pl.bars === 28 && pl.locked && pl.arcade, pl);
+    const pl = await E(() => { const t = document.getElementById('plBody').textContent; return { on: document.getElementById('scrPlayer').classList.contains('on'), bars: document.querySelectorAll('#plBody .bar').length, locked: /Physical ratings \(canon\)/.test(t), canonTech: /Technical ratings \(canon [^)]*ratings-0.4/.test(t), noDerived: !/ARCADE-DERIVED/.test(t), overall: /Opening-day OVR/.test(t) }; });
+    log('player details: canon physical, cognitive and technical ratings (9 + 7 + 21, plus specialist), Overall + Opening-day OVR', pl.on && pl.bars >= 37 && pl.locked && pl.canonTech && pl.noDerived && pl.overall, pl);
     await shot(p, 'smoke_roster_details');
     await p.click('#plBack');
     const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }).catch(() => null), p.click('#roExport')]);
     let exp = null;
-    if (dl) { const f = await dl.path(); if (f) { const j = JSON.parse(fs.readFileSync(f, 'utf8')); exp = { label: j.label, version: j.version, count: j.count, keys: Object.keys(j.players[0].tech).length }; } }
-    log('tech ratings JSON export (label, version, all players)', !!exp && exp.label === 'ARCADE-DERIVED, NOT CANON' && exp.count === 712 && exp.keys === 19, exp);
+    if (dl) { const f = await dl.path(); if (f) { const j = JSON.parse(fs.readFileSync(f, 'utf8')); exp = { label: j.label, version: j.version, count: j.count, keys: Object.keys(j.players[0].skills).length, phys: Object.keys(j.players[0].phys).length }; } }
+    log('canon ratings JSON export (label, version, all players, 31 skills + 9 physical)', !!exp && /CANON/.test(exp.label) && /ratings-0.4/.test(exp.version) && exp.count === 712 && exp.keys === 31 && exp.phys === 9, exp);
     await p.click('#roBack');
 
     // 3. team select
@@ -62,7 +62,7 @@ const shot = (p, n) => p.screenshot({ path: `${SHOTS}/${n}.png` });
     await shot(p, 'smoke_intro');
     await p.click('#scrIntro'); await p.waitForTimeout(300);
     const st = await E(() => { const e = window.__arcade.engine; return { phase: e.phase, n: e.ath.length, human: e.teams.map((t) => t.human), diff: e.s.difficulty, period: e.s.periodLen, hold: window.__arcade.hold, hud: document.getElementById('hud').classList.contains('on') }; });
-    log('match starts: AI vs AI, 24 athletes, difficulty passed to the engine', st.n === 24 && !st.human[0] && !st.human[1] && st.diff === 'legend' && st.period === 60 && !st.hold && st.hud, st);
+    log('match starts: AI vs AI, 26 athletes (11 field + Keeper + Archer a side), difficulty passed to the engine', st.n === 26 && !st.human[0] && !st.human[1] && st.diff === 'legend' && st.period === 60 && !st.hold && st.hud, st);
     await p.click('#spec [data-speed="2"]'); await p.waitForTimeout(2500);
     await shot(p, 'smoke_match');
     await p.click('#spec [data-speed="8"]');
