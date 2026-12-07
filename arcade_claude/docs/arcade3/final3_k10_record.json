@@ -1,0 +1,719 @@
+{
+ "version": "native-rb/3",
+ "profile": "native-rb",
+ "periods": 4,
+ "period_seconds": 600,
+ "overtime_seconds": 300,
+ "play_clock_ms": 30000,
+ "goal_radius": 3.0,
+ "goal_depth": 3.0,
+ "zone_radius": 20.0,
+ "platform_height": 5.0,
+ "platform_setback": 5.0,
+ "marking_distance": 5.0,
+ "arrows": 15,
+ "freezes": 5,
+ "freeze_ms": 5000,
+ "immunity_ms": 10000,
+ "direct_ms": 500,
+ "dead_stall_limit_ms": 120000,
+ "dt_ms": 100,
+ "sense_ms": 100,
+ "decision_ms": 300,
+ "latency_ms": 200,
+ "ratings": 0.7,
+ "catch_model": "CATCH_V2-energy-placeholder",
+ "hand_fight": "intent-gated-placeholder",
+ "throw_model": "THROW_SPLIT-primitive",
+ "m2": "null",
+ "body_standards": [],
+ "physical_assumptions": [
+  [
+   "arm_pin_grip",
+   0.5
+  ],
+  [
+   "arrow_drag",
+   0.06
+  ],
+  [
+   "arrow_error_scale",
+   1.0
+  ],
+  [
+   "balance_recovery_per_s",
+   1.5
+  ],
+  [
+   "ball_drag",
+   0.015
+  ],
+  [
+   "ball_mass_kg",
+   0.4
+  ],
+  [
+   "ball_restitution",
+   0.7745966692
+  ],
+  [
+   "base_half_width_frac",
+   0.2
+  ],
+  [
+   "blindside_rear_half_angle_deg",
+   15.0
+  ],
+  [
+   "block_force",
+   1.0
+  ],
+  [
+   "body_radius_scale",
+   1.0
+  ],
+  [
+   "bow_draw_ms",
+   600
+  ],
+  [
+   "brace_speed_mps",
+   2.0
+  ],
+  [
+   "c1_catch_model",
+   1
+  ],
+  [
+   "c1_chasers_read_flight",
+   0
+  ],
+  [
+   "c1_pass_planning",
+   1
+  ],
+  [
+   "c1_receiver_routing",
+   0
+  ],
+  [
+   "c3_contact",
+   1
+  ],
+  [
+   "c3_follow_distance",
+   1
+  ],
+  [
+   "c3_prep_round_ms",
+   0
+  ],
+  [
+   "c3_region_policy",
+   0
+  ],
+  [
+   "c3_substep_ms",
+   10
+  ],
+  [
+   "c3b",
+   1
+  ],
+  [
+   "c3c",
+   1
+  ],
+  [
+   "c4_zone",
+   1
+  ],
+  [
+   "c4b",
+   1
+  ],
+  [
+   "c4c",
+   1
+  ],
+  [
+   "c4c2",
+   1
+  ],
+  [
+   "catch_arrest_force_N",
+   1100.0
+  ],
+  [
+   "catch_hand_travel_m",
+   0.6
+  ],
+  [
+   "catch_noise",
+   0.15
+  ],
+  [
+   "catch_reaction_s",
+   0.12
+  ],
+  [
+   "collision_risk_tolerance",
+   0.5
+  ],
+  [
+   "contact_foul_min_shock",
+   0.05
+  ],
+  [
+   "contact_restitution",
+   0.1
+  ],
+  [
+   "contact_roster",
+   0
+  ],
+  [
+   "contact_time_s",
+   0.15
+  ],
+  [
+   "containment_window_s",
+   2.0
+  ],
+  [
+   "controller",
+   0
+  ],
+  [
+   "ctrl_keeper",
+   1
+  ],
+  [
+   "ctrl_lookahead_s",
+   0.6
+  ],
+  [
+   "ctrl_receivers",
+   2
+  ],
+  [
+   "ctrl_short_inbound",
+   1
+  ],
+  [
+   "ctrl_style_A",
+   0
+  ],
+  [
+   "ctrl_style_B",
+   0
+  ],
+  [
+   "ctrl_style_band",
+   0.1
+  ],
+  [
+   "deflection_speed_kept",
+   0.2
+  ],
+  [
+   "descent_time_s",
+   0.5
+  ],
+  [
+   "descent_window_s",
+   2.0
+  ],
+  [
+   "escape_allocation",
+   1
+  ],
+  [
+   "escape_force_N",
+   2500.0
+  ],
+  [
+   "exit_protection",
+   1
+  ],
+  [
+   "fatigue_rate",
+   1.0
+  ],
+  [
+   "frame_thickness",
+   0.2
+  ],
+  [
+   "gait_duty_min",
+   0.22
+  ],
+  [
+   "gait_duty_per_mps",
+   0.03
+  ],
+  [
+   "gait_duty_rest",
+   0.62
+  ],
+  [
+   "gait_half_width_frac",
+   0.09
+  ],
+  [
+   "gait_reset_frac",
+   0.75
+  ],
+  [
+   "gait_step_base_frac",
+   0.25
+  ],
+  [
+   "gait_step_max_frac",
+   1.1
+  ],
+  [
+   "gait_step_per_mps_frac",
+   0.035
+  ],
+  [
+   "gait_still_mps",
+   0.5
+  ],
+  [
+   "get_up_max_slide_mps",
+   1.0
+  ],
+  [
+   "get_up_time_s",
+   0.8
+  ],
+  [
+   "gravity",
+   9.81
+  ],
+  [
+   "grip_delay_ms",
+   300
+  ],
+  [
+   "grip_force_N",
+   2500.0
+  ],
+  [
+   "grip_gain_per_s",
+   4.0
+  ],
+  [
+   "grip_overload_per_s",
+   4.0
+  ],
+  [
+   "grip_overload_time_s",
+   0.15
+  ],
+  [
+   "grip_resist_per_s",
+   1.0
+  ],
+  [
+   "grip_slip_per_s",
+   2.0
+  ],
+  [
+   "grip_slip_ref_mps",
+   4.0
+  ],
+  [
+   "hold_height_lower_frac",
+   0.45
+  ],
+  [
+   "hold_height_upper_frac",
+   0.7
+  ],
+  [
+   "holder_load_factor",
+   0.35
+  ],
+  [
+   "keeper_aim_frac",
+   0.5
+  ],
+  [
+   "keeper_attempt_margin_m",
+   1.5
+  ],
+  [
+   "keeper_body_restitution",
+   0.3
+  ],
+  [
+   "keeper_confront",
+   1
+  ],
+  [
+   "keeper_confront_m",
+   7.0
+  ],
+  [
+   "keeper_depth_frac",
+   0.25
+  ],
+  [
+   "keeper_depth_max_m",
+   4.0
+  ],
+  [
+   "keeper_depth_min_m",
+   1.0
+  ],
+  [
+   "keeper_dive_hand_frac",
+   0.3
+  ],
+  [
+   "keeper_dive_lean",
+   0.35
+  ],
+  [
+   "keeper_dive_time_s",
+   0.25
+  ],
+  [
+   "keeper_extension_frac",
+   0.3
+  ],
+  [
+   "keeper_gather_m",
+   6.0
+  ],
+  [
+   "keeper_height_m",
+   0.0
+  ],
+  [
+   "keeper_launch_min_s",
+   0.1
+  ],
+  [
+   "keeper_parry_restitution",
+   0.35
+  ],
+  [
+   "keeper_parry_swing_mps",
+   5.0
+  ],
+  [
+   "keeper_pushoff_frac",
+   0.4
+  ],
+  [
+   "keeper_reaction_s",
+   0.2
+  ],
+  [
+   "keeper_set_mps",
+   1.5
+  ],
+  [
+   "keeper_unset_s",
+   0.1
+  ],
+  [
+   "keeper_windup_set",
+   1
+  ],
+  [
+   "lower_hold_leg_factor",
+   0.6
+  ],
+  [
+   "pass_aim_error_deg",
+   3.0
+  ],
+  [
+   "pass_release_ms",
+   250
+  ],
+  [
+   "rearm_gap_m",
+   0.3
+  ],
+  [
+   "recovery_react",
+   1
+  ],
+  [
+   "restraint_error_deg",
+   8.0
+  ],
+  [
+   "restraint_speed_loss",
+   0.5
+  ],
+  [
+   "restraint_weight_matched",
+   1.0
+  ],
+  [
+   "restraint_weight_other",
+   0.3
+  ],
+  [
+   "reversal_rule",
+   0
+  ],
+  [
+   "shock_speed_mps",
+   6.0
+  ],
+  [
+   "slide_friction",
+   0.8
+  ],
+  [
+   "strip_in_motion_factor",
+   4.0
+  ],
+  [
+   "tackle_grip_threshold",
+   0.3
+  ],
+  [
+   "tackle_rate",
+   1.25
+  ],
+  [
+   "tackle_source_majority",
+   0.5
+  ],
+  [
+   "topple_time_s",
+   1.0
+  ],
+  [
+   "traction_coefficient",
+   0.8
+  ],
+  [
+   "tuck_after_delay_frac",
+   1.0
+  ],
+  [
+   "zone_direct_penalty",
+   0
+  ]
+ ],
+ "pocket_settings": [
+  [
+   "acceleration",
+   10.0
+  ],
+  [
+   "arrow_limit",
+   null
+  ],
+  [
+   "arrow_speed",
+   250.0
+  ],
+  [
+   "ball_limit",
+   134.1
+  ],
+  [
+   "braking",
+   13.5
+  ],
+  [
+   "carry_value",
+   7
+  ],
+  [
+   "inner_points",
+   2
+  ],
+  [
+   "inner_zone_radius",
+   10.0
+  ],
+  [
+   "keeper_zone_radius",
+   20.0
+  ],
+  [
+   "marking_distance",
+   5.0
+  ],
+  [
+   "outside_points",
+   4
+  ],
+  [
+   "player_speed",
+   44.704
+  ],
+  [
+   "release_points",
+   3
+  ],
+  [
+   "release_territories",
+   true
+  ],
+  [
+   "tackles_per_possession",
+   2
+  ],
+  [
+   "turning",
+   13.0
+  ],
+  [
+   "zone_inbound",
+   false
+  ],
+  [
+   "zone_marking",
+   false
+  ],
+  [
+   "zone_only",
+   false
+  ]
+ ],
+ "automatic_containment": false,
+ "automatic_descent": false,
+ "fatigue": false,
+ "injury": false,
+ "legacy_layers": [],
+ "field_roster_limit": 12,
+ "scoring": "banded",
+ "carry_points": 7,
+ "release_bands": [
+  [
+   10.0,
+   2
+  ],
+  [
+   20.0,
+   3
+  ],
+  [
+   null,
+   4
+  ]
+ ],
+ "full_award_points": 3,
+ "own_goal_points": 2,
+ "arrow_speed": 250.0,
+ "breaks_ms": [
+  120000,
+  600000,
+  120000,
+  180000
+ ],
+ "sudden_break_ms": 60000,
+ "timeout_ms": 45000,
+ "review_tolerance_m": 0.05,
+ "mapping_version": "attr-map/2",
+ "roster_digests": [
+  "07f728128690c402b0f165453d3c8abd4c149d76212be8c597713cdcb110e280",
+  "3078d6490c1bf6269c8376d906424b021f82a660c1f62be35782bac5c99afd57"
+ ],
+ "thaw_contact_buffer_ms": 1000,
+ "neutral_snap_hold": true,
+ "zone_residence_ms": 5000,
+ "zone_marked_distance_m": 5.0,
+ "defender_baseline": true,
+ "defender_mark_distance_m": 5.0,
+ "defender_ball_leash_m": 25.0,
+ "rb3_handoff_block_enabled": true,
+ "rb3_carrier_moves_enabled": true,
+ "carry_release_radius_m": 3.0,
+ "rb319_ball_in_play_enabled": true,
+ "rb319_parts": "A1A2A3A4",
+ "rb320_exact_bounce": true,
+ "rb321_ball_material_enabled": true,
+ "rb321_ball_drag_k": 0.0005,
+ "rb321_ball_bounce_h": 0.44,
+ "rb321_ball_restitution": 0.6,
+ "rb321_ball_roll_decel": 3.0,
+ "rb322_technical_source": "explicit",
+ "individuation": "individuation/2",
+ "fatigue_rotation": true,
+ "rotation_rhythm": "PLANNED",
+ "planned_rate_scale": 0.58,
+ "rb333": [
+  "frame_freshness",
+  "arrival_lane",
+  "movement_clock",
+  "mouth_boundary",
+  "braking",
+  "keeper_interrupt",
+  "keeper_deadline",
+  "keeper_menu",
+  "keeper_settle",
+  "cadence",
+  "field_interrupt",
+  "abort_wrap",
+  "pass_signal",
+  "pass_speed",
+  "carry_value",
+  "stretch_range",
+  "planning_speed",
+  "projected_beliefs",
+  "sideline_held_ball",
+  "carrier_boundary",
+  "takedown_gate",
+  "boundary_cross_y",
+  "endline_held_ball",
+  "active_reflex_observers",
+  "universal_set_speed",
+  "universal_unset",
+  "edge_control",
+  "blitz_freeze_budget",
+  "blitz_release_budget",
+  "blitz_impact_cost",
+  "blitz_team_immunity",
+  "blitz_draw_limit",
+  "blitz_arrow_lead",
+  "blitz_shadow_price",
+  "blitz_archery_agents",
+  "blitz_period_refund",
+  "blitz_stretch_crossing",
+  "blitz_recovery_aim",
+  "sustained_block",
+  "lane_plays",
+  "lane_reading",
+  "quick_game",
+  "contact_layer",
+  "edge_brake",
+  "edge_turn",
+  "edge_aim"
+ ],
+ "tackles_per_possession": 3,
+ "archer_cycle": true,
+ "archer_budget": "period",
+ "rb332_pass_clearance": true,
+ "rb332_carry_finish": true,
+ "rb332_fresh_takedown": true,
+ "rb332_boundary_guard": true,
+ "fatigue_rotation_parameters": {
+  "field_recovery": 0.00035,
+  "sprint_drain": 0.003132,
+  "bench_recovery": 0.000928,
+  "neutral_effort": 0.5,
+  "effort_exponent": 0.3,
+  "stamina_sensitivity": 0.3,
+  "stamina_rate_range": 0.65,
+  "physical_loss": 0.4,
+  "technique_loss": 0.3,
+  "output_update_ms": 500,
+  "rest_threshold": 0.6,
+  "return_threshold": 0.75,
+  "keeper_regulation_min_ms": 2160000,
+  "min_complete_possessions": 0
+ }
+}
